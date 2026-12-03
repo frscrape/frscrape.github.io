@@ -11,14 +11,21 @@ def eur(n):
 def dfr(d):
     y, m, j = d.split("-"); return f"{j}/{m}/{y}"
 
+# (fichier, titre court, description courte, groupe)
 PAGES = [
-    ("liste-ehpad-paris.html", "EHPAD à Paris"),
-    ("prix-controle-technique-paris.html", "Contrôle technique pas cher"),
-    ("restaurants-paris-hygiene.html", "Restaurants et hygiène"),
+    ("liste-ehpad-paris.html", "Liste des EHPAD à Paris", "Adresse, téléphone, SIRET, gestionnaire et secteur.", "Santé"),
+    ("liste-pharmacies-rhone.html", "Pharmacies du Rhône", "Adresse, téléphone, SIRET et coordonnées GPS.", "Santé"),
+    ("cliniques-bouches-du-rhone.html", "Cliniques des Bouches-du-Rhône", "Spécialité, téléphone, gestionnaire et secteur.", "Santé"),
+    ("prix-controle-technique-paris.html", "Contrôle technique pas cher à Paris", "Les prix centre par centre en petite couronne.", "Automobile et transport"),
+    ("prix-controle-technique-lyon.html", "Prix du contrôle technique à Lyon", "Essence, diesel, électrique et contre-visite.", "Automobile et transport"),
+    ("transporteurs-routiers-nord.html", "Transporteurs routiers du Nord", "Licences, effectif et chiffre d'affaires.", "Automobile et transport"),
+    ("restaurants-paris-hygiene.html", "Restaurants de Paris et hygiène", "Note Alim'confiance, SIRET et chiffre d'affaires.", "Restauration et tourisme"),
+    ("boulangeries-lyon-hygiene.html", "Boulangeries de Lyon et hygiène", "Note Alim'confiance, date du contrôle et SIRET.", "Restauration et tourisme"),
+    ("hotels-5-etoiles-paris.html", "Hôtels 5 étoiles à Paris", "Chambres, site web, SIRET et chiffre d'affaires.", "Restauration et tourisme"),
 ]
 
 def layout(path, title, desc, body, jsonld=None):
-    nav = "".join(f'<a href="{p}">{E(n)}</a>' for p, n in PAGES)
+    nav = '<a href="./#listes">Toutes les listes</a>'
     ld = f'<script type="application/ld+json">{json.dumps(jsonld, ensure_ascii=False)}</script>' if jsonld else ""
     canon = BASE + "/" + ("" if path == "index.html" else path)
     return f"""<!doctype html>
@@ -71,6 +78,9 @@ def dataset_ld(name, desc, csvname, place, source):
             "distribution": [{"@type": "DataDownload", "encodingFormat": "text/csv",
                               "contentUrl": f"{BASE}/echantillons/{csvname}"}]}
 
+def related(path):
+    return "".join(f'<li><a href="{p}">{E(t)}</a> : {E(d)}</li>' for p, t, d, g in PAGES if p != path)
+
 def page(path, title, desc, h1, lead, facts, tbl_html, csvname, sample_note, actor_url, task_url, task_label,
          price_line, full_fields, faq, sources_html, jsonld):
     facts_html = "".join(f'<div class="fact"><b>{E(a)}</b><span>{E(b)}</span></div>' for a, b in facts)
@@ -103,6 +113,8 @@ def page(path, title, desc, h1, lead, facts, tbl_html, csvname, sample_note, act
 {faq_html}
 <h2>Sources</h2>
 <p>{sources_html}</p>
+<h2>Autres listes avec échantillon gratuit</h2>
+<ul>{related(path)}</ul>
 """
     open(f"{OUT}/{path}", "w", encoding="utf-8").write(layout(path, title, desc, body, jsonld))
 
@@ -181,28 +193,174 @@ page("restaurants-paris-hygiene.html",
      'Résultats des contrôles sanitaires Alim\'confiance (ministère de l\'Agriculture) et base Sirene de l\'Insee, via l\'API Recherche d\'entreprises. Licence Ouverte 2.0.',
      dataset_ld("Restaurants de Paris et note d'hygiène (échantillon)", d, "restaurants-paris-hygiene-20-lignes.csv", "Paris", "https://dgal.opendatasoft.com/explore/dataset/export_alimconfiance/"))
 
+def tel(t):
+    return " ".join(t[i:i+2] for i in range(0, len(t), 2)) if t else "—"
+
+NOPERSO = ("Y a-t-il des données personnelles ?", "Non. Les entrepreneurs individuels sont exclus, ainsi que les entreprises qui ont refusé la réutilisation commerciale de leurs données Sirene.")
+LEGAL = ("Est-ce légal de les utiliser pour prospecter ?", "Oui : ces données sont publiées sous Licence Ouverte 2.0, qui autorise la réutilisation, y compris commerciale, en citant la source.")
+SIRENE = "base Sirene de l'Insee, via l'API Recherche d'entreprises"
+
+# ---------- Pharmacies Rhône ----------
+ph = json.load(open("data/pharmacies.json"))
+h = ["Pharmacie", "Adresse", "Code postal", "Commune", "Téléphone", "SIRET", "Latitude", "Longitude", "Effectif"]
+rows = [[r[0], r[1], r[2], r[3], tel(r[4]), r[5], r[6], r[7], r[8]] for r in ph]
+write_csv("pharmacies-rhone-20-lignes.csv", h, ph)
+d = "Liste des pharmacies du Rhône (69) avec adresse, téléphone, SIRET, coordonnées GPS et effectif. Échantillon gratuit de 20 lignes, données officielles FINESS et Sirene."
+page("liste-pharmacies-rhone.html",
+     "Liste des pharmacies du Rhône (69) : adresse, téléphone, SIRET et GPS",
+     d, "Liste des pharmacies du Rhône, avec téléphone, SIRET et coordonnées GPS",
+     "Les pharmacies d'officine du Rhône, avec leur adresse, leur téléphone, leur SIRET, leur position GPS et la taille de l'entreprise. Utile pour les laboratoires, grossistes et prestataires qui démarchent les officines, ou pour placer les pharmacies sur une carte.",
+     [("Coordonnées GPS", "pour chaque pharmacie, prêtes pour une carte"), ("Toute la France", "même liste pour n'importe quel département"), ("2 $ / 1 000 lignes", "paiement à l'usage, sans abonnement")],
+     table(h, rows, numcols=(6, 7)), "pharmacies-rhone-20-lignes.csv",
+     "Extrait du 28 novembre 2026, par ordre alphabétique de commune.",
+     "https://apify.com/frscrape/french-healthcare-establishments",
+     "https://apify.com/frscrape/french-healthcare-establishments/examples/pharmacies-rhone-siret-gps",
+     "Générer la liste des pharmacies du Rhône",
+     "Le prix est de 2 $ pour 1 000 établissements (0,2 centime par ligne). Le plan gratuit d'Apify inclut 5 $ d'utilisation par mois, soit environ 2 500 établissements.",
+     ["Nom, adresse, code postal, commune et département", "Téléphone de la pharmacie", "Coordonnées GPS (latitude, longitude)", "Numéro FINESS", "SIREN, SIRET, forme juridique, code NAF et tranche d'effectif", "Aussi : EHPAD, cliniques, laboratoires, centres de santé"],
+     [("Pourquoi certaines pharmacies manquent ?", "Les pharmacies tenues par un pharmacien en nom propre (entreprise individuelle) sont exclues, car ce sont des données personnelles. Les pharmacies en société (SELARL, SELAS…) sont incluses."),
+      LEGAL, NOPERSO,
+      ("Puis-je avoir un autre département ?", "Oui, choisissez un ou plusieurs départements dans l'outil.")],
+     f"Fichier FINESS (Agence du numérique en santé, ministère de la Santé) et {SIRENE}. Licence Ouverte 2.0.",
+     dataset_ld("Pharmacies du Rhône (échantillon)", d, "pharmacies-rhone-20-lignes.csv", "Rhône", "https://www.data.gouv.fr/datasets/finess-structures-1"))
+
+# ---------- Cliniques 13 ----------
+cl = json.load(open("data/cliniques.json"))
+h = ["Établissement", "Spécialité", "Code postal", "Commune", "Téléphone", "SIRET", "Gestionnaire", "Secteur"]
+rows = [[r[0], r[1], r[2], r[3], tel(r[4]), r[5], r[6], r[7]] for r in cl]
+write_csv("cliniques-bouches-du-rhone-20-lignes.csv", h, cl)
+d = "Liste des cliniques et hôpitaux des Bouches-du-Rhône (13) avec spécialité, téléphone, SIRET, gestionnaire et secteur. Échantillon gratuit de 20 lignes, données officielles FINESS."
+page("cliniques-bouches-du-rhone.html",
+     "Cliniques et hôpitaux des Bouches-du-Rhône (13) : liste avec téléphone et SIRET",
+     d, "Cliniques et hôpitaux des Bouches-du-Rhône, avec téléphone et gestionnaire",
+     "Les cliniques et hôpitaux de Marseille, Aix-en-Provence et de tout le département, avec leur spécialité, leur téléphone, leur SIRET, la société ou l'association qui les gère et le secteur (public, privé commercial ou non lucratif). Utile pour les fournisseurs médicaux, les recruteurs et les études de marché.",
+     [("Public et privé", "hôpitaux, cliniques, soins de suite, psychiatrie"), ("Toute la France", "même liste pour n'importe quel département"), ("2 $ / 1 000 lignes", "paiement à l'usage, sans abonnement")],
+     table(h, rows), "cliniques-bouches-du-rhone-20-lignes.csv",
+     "Extrait du 28 novembre 2026.",
+     "https://apify.com/frscrape/french-healthcare-establishments",
+     "https://apify.com/frscrape/french-healthcare-establishments/examples/clinics-hospitals-bouches-du-rhone",
+     "Générer la liste des Bouches-du-Rhône",
+     "Le prix est de 2 $ pour 1 000 établissements (0,2 centime par ligne). Le plan gratuit d'Apify inclut 5 $ d'utilisation par mois.",
+     ["Nom, adresse, code postal, commune et département", "Catégorie FINESS (spécialité de l'établissement)", "Téléphone et coordonnées GPS", "Numéro FINESS de l'établissement et de l'entité juridique", "Gestionnaire, secteur, forme juridique", "SIREN, SIRET, code NAF et tranche d'effectif"],
+     [("D'où viennent les données ?", "Du répertoire officiel FINESS, mis à jour chaque jour par l'Agence du numérique en santé, complété par la base Sirene de l'Insee."),
+      LEGAL, NOPERSO,
+      ("Puis-je avoir un autre département ?", "Oui, choisissez un ou plusieurs départements dans l'outil.")],
+     f"Fichier FINESS (Agence du numérique en santé, ministère de la Santé) et {SIRENE}. Licence Ouverte 2.0.",
+     dataset_ld("Cliniques et hôpitaux des Bouches-du-Rhône (échantillon)", d, "cliniques-bouches-du-rhone-20-lignes.csv", "Bouches-du-Rhône", "https://www.data.gouv.fr/datasets/finess-structures-1"))
+
+# ---------- Contrôle technique Lyon ----------
+ctl = json.load(open("data/ct-lyon.json"))
+h = ["Centre", "Code postal", "Commune", "Essence", "Diesel", "Électrique", "Contre-visite (max)", "SIRET"]
+rows = [[r[0], r[1], r[2], eur(r[3]), eur(r[4]), eur(r[5]), eur(r[6]), r[7]] for r in ctl]
+write_csv("controle-technique-lyon-20-lignes.csv", ["Centre", "Code postal", "Commune", "Prix essence (€)", "Prix diesel (€)", "Prix électrique (€)", "Contre-visite max (€)", "SIRET"], ctl)
+d = "Prix du contrôle technique à Lyon et dans le Rhône, centre par centre : essence, diesel, électrique et contre-visite. Données officielles DGCCRF, échantillon gratuit de 20 centres."
+page("prix-controle-technique-lyon.html",
+     "Prix du contrôle technique à Lyon et dans le Rhône : tous les centres",
+     d, "Prix du contrôle technique à Lyon et dans le Rhône, centre par centre",
+     "Les centres de contrôle technique de Lyon, Villeurbanne et du Rhône, avec le prix pour une voiture essence, diesel ou électrique et le prix de la contre-visite. Dans cet extrait, le contrôle essence va de 69 € à 95 € selon le centre.",
+     [("De 69 € à 95 €", "écart de prix dans l'extrait"), ("Toute la France", "plus de 6 000 centres, dans tous les départements"), ("3 $ / 1 000 lignes", "paiement à l'usage, sans abonnement")],
+     table(h, rows, numcols=(3, 4, 5, 6)), "controle-technique-lyon-20-lignes.csv",
+     "Extrait du 3 décembre 2026, voitures particulières. Les prix sont ceux déclarés par les centres.",
+     "https://apify.com/frscrape/french-vehicle-inspection-centres",
+     "https://apify.com/frscrape/french-vehicle-inspection-centres/examples/controle-technique-centres-in-lyon-and-the-rhone-with-prices",
+     "Générer la liste de Lyon et du Rhône",
+     "Le prix est de 3 $ pour 1 000 centres (0,3 centime par ligne). Le plan gratuit d'Apify inclut 5 $ d'utilisation par mois.",
+     ["Nom, adresse, code postal, commune et département", "Prix du contrôle : essence, diesel, électrique, hybride, gaz, et moto quand le centre le propose", "Prix minimum et maximum de la contre-visite", "Réseau (Autosur, Dekra, Sécuritest…) quand il est reconnu", "Téléphone, site web et coordonnées GPS", "SIREN, SIRET, effectif, chiffre d'affaires et résultat net de l'entreprise"],
+     [("D'où viennent les prix ?", "De la base publique « Prix des contrôles techniques » de la DGCCRF, où chaque centre doit déclarer ses tarifs. Elle est mise à jour chaque jour."),
+      ("Puis-je trier par prix ?", "Oui, l'outil peut trier les centres du moins cher au plus cher et filtrer sous un prix maximum."),
+      NOPERSO],
+     "Base « Prix des contrôles techniques » (DGCCRF, ministère de l'Économie), via data.economie.gouv.fr, et " + SIRENE + ". Licence Ouverte 2.0.",
+     dataset_ld("Prix des contrôles techniques à Lyon et dans le Rhône (échantillon)", d, "controle-technique-lyon-20-lignes.csv", "Rhône", "https://www.data.gouv.fr/datasets/prix-des-controles-techniques"))
+
+# ---------- Transporteurs Nord ----------
+tr = json.load(open("data/transport.json"))
+h = ["Entreprise", "Commune", "Code postal", "SIRET du siège", "Licences intérieures", "Licences communautaires", "Effectif", "Chiffre d'affaires", "Année des comptes"]
+rows = [[r[0], r[1], r[2], r[3], r[4], r[5], r[6], eur(r[7]), r[8] or "—"] for r in tr]
+write_csv("transporteurs-nord-20-lignes.csv", ["Entreprise", "Commune", "Code postal", "SIRET du siège", "Licences intérieures", "Licences communautaires", "Effectif", "Chiffre d'affaires (€)", "Année des comptes"], [[c if c is not None else "" for c in r] for r in tr])
+d = "Liste des transporteurs routiers de marchandises du Nord (59), classés par nombre de licences, avec SIRET, effectif et chiffre d'affaires. Échantillon gratuit de 20 lignes, registre officiel des transporteurs."
+page("transporteurs-routiers-nord.html",
+     "Transporteurs routiers du Nord (59) : liste avec licences, SIRET et chiffre d'affaires",
+     d, "Transporteurs routiers du Nord, classés par taille de flotte",
+     "Les entreprises de transport routier de marchandises du Nord, classées par nombre de licences (une licence correspond à un véhicule), avec leur SIRET, leur effectif et leur chiffre d'affaires. Utile pour les vendeurs de camions, de pneus, de carburant, d'assurance ou de logiciels de transport.",
+     [("Taille de flotte", "nombre de licences par entreprise"), ("Toute la France", "marchandises, voyageurs et commissionnaires"), ("3 $ / 1 000 lignes", "paiement à l'usage, sans abonnement")],
+     table(h, rows, numcols=(4, 5, 7)), "transporteurs-nord-20-lignes.csv",
+     "Extrait du 30 novembre 2026, transport de marchandises, tri par nombre total de licences. Un tiret signifie que les comptes ne sont pas publiés.",
+     "https://apify.com/frscrape/french-road-transport-companies",
+     "https://apify.com/frscrape/french-road-transport-companies/examples/trucking-companies-nord-59-fleet-size",
+     "Générer la liste du Nord",
+     "Le prix est de 3 $ pour 1 000 entreprises (0,3 centime par ligne). Le plan gratuit d'Apify inclut 5 $ d'utilisation par mois.",
+     ["Raison sociale, SIREN, SIRET du siège, commune et département", "Registre : marchandises, voyageurs (autocars) ou commissionnaires de transport", "Licences intérieures et communautaires, date de fin de validité", "Nombre d'établissements, forme juridique, code NAF", "Effectif, chiffre d'affaires et résultat net quand ils sont publiés"],
+     [("Que veut dire « licence » ?", "Chaque véhicule d'un transporteur doit avoir une copie de licence. Le nombre de licences donne donc une bonne idée de la taille de la flotte. Les licences communautaires permettent de rouler dans toute l'Union européenne."),
+      ("D'où viennent les données ?", "Du registre électronique national des entreprises de transport par route, publié par le ministère de la Transition écologique, complété par la base Sirene de l'Insee."),
+      NOPERSO],
+     'Registre des entreprises de transport par route (ministère de la Transition écologique) et ' + SIRENE + '. Licence Ouverte 2.0.',
+     dataset_ld("Transporteurs routiers du Nord (échantillon)", d, "transporteurs-nord-20-lignes.csv", "Nord", "https://www.ecologie.gouv.fr/politiques-publiques/liste-entreprises-inscrites-registre-electronique-national-entreprises"))
+
+# ---------- Boulangeries Lyon ----------
+bo = json.load(open("data/boulangeries-lyon.json"))
+h = ["Établissement", "Adresse", "Code postal", "Niveau d'hygiène", "Date du contrôle", "SIRET", "Effectif"]
+rows = [[r[0], r[1], r[2], r[3].replace("A améliorer", "À améliorer"), dfr(r[4]), r[5], r[6]] for r in bo]
+write_csv("boulangeries-lyon-20-lignes.csv", h, bo)
+d = "Boulangeries et pâtisseries de Lyon avec leur niveau d'hygiène Alim'confiance, la date du contrôle, le SIRET et l'effectif. Échantillon gratuit de 20 lignes."
+page("boulangeries-lyon-hygiene.html",
+     "Boulangeries de Lyon et contrôle d'hygiène Alim'confiance : liste avec SIRET",
+     d, "Boulangeries de Lyon et leur note d'hygiène Alim'confiance",
+     "Les boulangeries et pâtisseries de Lyon et du Rhône contrôlées par les services de l'État, avec leur niveau d'hygiène, la date du dernier contrôle, le SIRET et la taille de l'entreprise. Utile pour les meuniers, fournisseurs de matériel et d'emballages, ou les formations à l'hygiène.",
+     [("4 niveaux d'hygiène", "de « Très satisfaisant » à « À corriger de manière urgente »"), ("Toute la France", "boulangeries, restaurants, boucheries, traiteurs…"), ("3 $ / 1 000 lignes", "paiement à l'usage, sans abonnement")],
+     table(h, rows), "boulangeries-lyon-20-lignes.csv",
+     "Extrait du 2 décembre 2026, Lyon 1er, 2e et 3e arrondissements.",
+     "https://apify.com/frscrape/french-restaurants",
+     "https://apify.com/frscrape/french-restaurants/examples/bakeries-in-lyon-and-the-rhone-with-their-hygiene-rating",
+     "Générer la liste des boulangeries du Rhône",
+     "Le prix est de 3 $ pour 1 000 établissements (0,3 centime par ligne). Le plan gratuit d'Apify inclut 5 $ d'utilisation par mois, soit environ 1 600 établissements.",
+     ["Nom, adresse, code postal, commune et département", "Niveau d'hygiène et date du dernier contrôle", "Type d'activité (boulangerie-pâtisserie, restaurant, boucherie, traiteur…)", "Coordonnées GPS", "Raison sociale, SIREN, SIRET, forme juridique et code NAF", "Effectif, chiffre d'affaires et résultat net quand ils sont publiés"],
+     [("Qu'est-ce qu'Alim'confiance ?", "C'est la publication officielle des résultats des contrôles d'hygiène dans les restaurants et commerces alimentaires, par le ministère de l'Agriculture."),
+      ("Le résultat est-il définitif ?", "Non, c'est le résultat du dernier contrôle à la date indiquée. Il reste affiché un an sur Alim'confiance."),
+      NOPERSO],
+     "Résultats des contrôles sanitaires Alim'confiance (ministère de l'Agriculture) et " + SIRENE + ". Licence Ouverte 2.0.",
+     dataset_ld("Boulangeries de Lyon et note d'hygiène (échantillon)", d, "boulangeries-lyon-20-lignes.csv", "Lyon", "https://dgal.opendatasoft.com/explore/dataset/export_alimconfiance/"))
+
+# ---------- Hôtels 5 étoiles Paris ----------
+ho = json.load(open("data/hotels.json"))
+h = ["Hôtel", "Chambres", "Adresse", "Code postal", "Classé le", "Site web", "SIRET", "Chiffre d'affaires"]
+rows = [[r[0], r[1], r[2], r[3], dfr(r[4]), r[5], r[6], eur(r[7])] for r in ho]
+write_csv("hotels-5-etoiles-paris-20-lignes.csv", ["Hôtel", "Chambres", "Adresse", "Code postal", "Date de classement", "Site web", "SIRET", "Chiffre d'affaires (€)"], [[c if c is not None else "" for c in r] for r in ho])
+d = "Liste des hôtels 5 étoiles de Paris avec nombre de chambres, adresse, date de classement, site web, SIRET et chiffre d'affaires. Échantillon gratuit de 20 lignes, données officielles Atout France."
+page("hotels-5-etoiles-paris.html",
+     "Hôtels 5 étoiles à Paris : liste avec chambres, SIRET et chiffre d'affaires",
+     d, "Hôtels 5 étoiles à Paris, avec nombre de chambres et chiffre d'affaires",
+     "Les hôtels classés 5 étoiles à Paris, avec leur nombre de chambres, leur adresse, la date de leur classement, leur site web, leur SIRET et le chiffre d'affaires de la société qui les exploite. Utile pour les fournisseurs de l'hôtellerie de luxe, les agences événementielles et les études de marché.",
+     [("Chambres et capacité", "pour chaque établissement classé"), ("Toute la France", "hôtels, campings, résidences de tourisme…"), ("3 $ / 1 000 lignes", "paiement à l'usage, sans abonnement")],
+     table(h, rows, numcols=(1, 7)), "hotels-5-etoiles-paris-20-lignes.csv",
+     "Extrait du 1er décembre 2026. Le chiffre d'affaires est celui de la société exploitante.",
+     "https://apify.com/frscrape/french-classified-accommodations",
+     "https://apify.com/frscrape/french-classified-accommodations/examples/5-star-hotels-paris",
+     "Générer la liste des 5 étoiles de Paris",
+     "Le prix est de 3 $ pour 1 000 établissements (0,3 centime par ligne). Le plan gratuit d'Apify inclut 5 $ d'utilisation par mois.",
+     ["Nom, type (hôtel, camping, résidence de tourisme…), nombre d'étoiles et date de classement", "Chambres, emplacements ou logements, et capacité en personnes", "Adresse, code postal, commune, département et site web", "SIREN, SIRET, forme juridique, code NAF et indice de fiabilité du rapprochement", "Effectif, chiffre d'affaires et résultat net de la société exploitante"],
+     [("D'où viennent les données ?", "De la liste officielle des hébergements touristiques classés publiée par Atout France sur data.gouv.fr, complétée par la base Sirene de l'Insee."),
+      ("Pourquoi le SIRET est-il « rapproché » ?", "La liste d'Atout France ne donne pas toujours le SIRET. L'outil le retrouve à partir du nom et de l'adresse, et indique pour chaque ligne si le rapprochement est sûr."),
+      NOPERSO],
+     "Hébergements touristiques classés (Atout France), via data.gouv.fr, et " + SIRENE + ". Licence Ouverte 2.0.",
+     dataset_ld("Hôtels 5 étoiles à Paris (échantillon)", d, "hotels-5-etoiles-paris-20-lignes.csv", "Paris", "https://www.data.gouv.fr/fr/datasets/hebergements-touristiques-classes-en-france/"))
+
 # ---------- Index ----------
-cards = [
-    ("liste-ehpad-paris.html", "Liste des EHPAD à Paris", "Adresse, téléphone, SIRET, gestionnaire et secteur. Aussi pharmacies, cliniques et laboratoires."),
-    ("prix-controle-technique-paris.html", "Contrôle technique pas cher", "Les prix centre par centre à Paris et en petite couronne, essence, diesel, électrique."),
-    ("restaurants-paris-hygiene.html", "Restaurants et note d'hygiène", "Les restaurants de Paris avec leur note Alim'confiance, leur SIRET et leur chiffre d'affaires."),
-]
 others = [
     ("french-companies-search", "Entreprises par activité (code NAF), département et effectif"),
     ("french-companies-enrich", "Compléter une liste d'entreprises (nom, SIREN ou SIRET)"),
     ("french-company-financials", "Chiffre d'affaires et résultat net des entreprises"),
     ("french-website-to-siren", "Retrouver le SIREN à partir d'un site web"),
-    ("french-road-transport-companies", "Entreprises de transport routier (registre des transporteurs)"),
-    ("french-classified-accommodations", "Hôtels et campings classés (étoiles)"),
 ]
-c_html = "".join(f'<a class="card" href="{p}"><h3>{E(t)}</h3><p>{E(s)}</p></a>' for p, t, s in cards)
+c_html = ""
+for grp in ["Santé", "Automobile et transport", "Restauration et tourisme"]:
+    c_html += f"<h3>{E(grp)}</h3>" + '<div class="cards">' + "".join(f'<a class="card" href="{p}"><h3>{E(t)}</h3><p>{E(d)}</p></a>' for p, t, d, g in PAGES if g == grp) + "</div>"
 o_html = "".join(f'<li><a href="https://apify.com/frscrape/{s}">{E(t)}</a></li>' for s, t in others)
 body = f"""
 <h1>Listes d'établissements français, à partir des données publiques officielles</h1>
-<p class="lead">Des listes prêtes à l'emploi d'EHPAD, de centres de contrôle technique, de restaurants et d'entreprises, construites à partir des bases ouvertes de l'État (FINESS, Sirene, DGCCRF, Alim'confiance). Chaque page montre un échantillon gratuit de 20 lignes, et vous générez la liste complète pour votre zone en quelques minutes.</p>
-<h2>Listes avec échantillon gratuit</h2>
-<div class="cards">{c_html}</div>
-<h2>Autres outils</h2>
+<p class="lead">Des listes prêtes à l'emploi d'EHPAD, de pharmacies, de cliniques, de centres de contrôle technique, de transporteurs, de restaurants, de boulangeries et d'hôtels, construites à partir des bases ouvertes de l'État (FINESS, Sirene, DGCCRF, Alim'confiance, Atout France, registre des transporteurs). Chaque page montre un échantillon gratuit de 20 lignes, et vous générez la liste complète pour votre zone en quelques minutes.</p>
+<h2 id="listes">Listes avec échantillon gratuit</h2>
+{c_html}
+<h2>Autres outils sur les entreprises</h2>
 <ul>{o_html}</ul>
 <h2>Pourquoi ces listes</h2>
 <ul>
@@ -213,11 +371,11 @@ body = f"""
 </ul>
 """
 open(f"{OUT}/index.html", "w", encoding="utf-8").write(layout("index.html",
-    "Listes d'établissements français : EHPAD, contrôle technique, restaurants",
-    "Listes d'EHPAD, de centres de contrôle technique, de restaurants et d'entreprises en France, à partir des données publiques officielles. Échantillons gratuits de 20 lignes.", body))
+    "Listes d'établissements français : EHPAD, pharmacies, contrôle technique, restaurants, hôtels",
+    "Listes d'EHPAD, de pharmacies, de cliniques, de centres de contrôle technique, de transporteurs, de restaurants et d'hôtels en France, à partir des données publiques officielles. Échantillons gratuits de 20 lignes.", body))
 
 open(f"{OUT}/robots.txt", "w").write(f"User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n")
-urls = [BASE + "/"] + [BASE + "/" + p for p, _ in PAGES]
+urls = [BASE + "/"] + [BASE + "/" + p[0] for p in PAGES]
 open(f"{OUT}/sitemap.xml", "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"<url><loc>{u}</loc><lastmod>2026-12-03</lastmod></url>\n" for u in urls) + "</urlset>\n")
 import shutil; shutil.copy("style.css", f"{OUT}/style.css")
 open(f"{OUT}/.nojekyll", "w").write("")
