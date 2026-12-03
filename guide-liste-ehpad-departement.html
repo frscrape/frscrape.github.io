@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google-site-verification" content="JQf61wqbmLIE8-93AenebYtv_8hljEU1DEepBqoC81g" />
+<title>Comment obtenir la liste des EHPAD d&#x27;un département (gratuit et légal)</title>
+<meta name="description" content="Trois façons d&#x27;obtenir la liste des EHPAD d&#x27;un département avec adresse, téléphone et gestionnaire : l&#x27;annuaire officiel, le fichier FINESS sur data.gouv.fr, ou un outil prêt à l&#x27;emploi. Ce qui est légal pour prospecter.">
+<link rel="canonical" href="https://frscrape.github.io/guide-liste-ehpad-departement.html">
+<meta property="og:title" content="Comment obtenir la liste des EHPAD d&#x27;un département (gratuit et légal)">
+<meta property="og:description" content="Trois façons d&#x27;obtenir la liste des EHPAD d&#x27;un département avec adresse, téléphone et gestionnaire : l&#x27;annuaire officiel, le fichier FINESS sur data.gouv.fr, ou un outil prêt à l&#x27;emploi. Ce qui est légal pour prospecter.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://frscrape.github.io/guide-liste-ehpad-departement.html">
+<meta property="og:locale" content="fr_FR">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Comment obtenir la liste des EHPAD d'un département (gratuit et légal)", "description": "Trois façons d'obtenir la liste des EHPAD d'un département avec adresse, téléphone et gestionnaire : l'annuaire officiel, le fichier FINESS sur data.gouv.fr, ou un outil prêt à l'emploi. Ce qui est légal pour prospecter.", "datePublished": "2026-12-03", "inLanguage": "fr", "author": {"@type": "Organization", "name": "frscrape", "url": "https://apify.com/frscrape"}, "mainEntityOfPage": "https://frscrape.github.io/guide-liste-ehpad-departement.html"}</script>
+</head>
+<body>
+<header><div class="wrap"><a class="brand" href="./">frscrape · listes d'établissements</a><nav><a href="./#listes">Toutes les listes</a></nav></div></header>
+<main class="wrap">
+
+<article>
+<h1>Comment obtenir la liste des EHPAD d&#x27;un département (gratuit et légal)</h1>
+<p class="note">Guide publié le 3 décembre 2026 · frscrape</p>
+<p class="lead">Vous vendez du matériel médical, des repas, des formations ou un logiciel aux maisons de retraite ? Vous préparez une étude de marché sur le grand âge ? Il vous faut d'abord une liste fiable des EHPAD de votre zone. Bonne nouvelle : ces données sont publiques. Voici trois façons de les obtenir, de la plus simple à la plus complète.</p>
+
+<h2>Ce qu'il faut savoir avant de commencer</h2>
+<p>Un EHPAD (établissement d'hébergement pour personnes âgées dépendantes) est un établissement médico-social. À ce titre, il est enregistré dans <b>FINESS</b>, le Fichier national des établissements sanitaires et sociaux, tenu par le ministère de la Santé. Chaque établissement y a un numéro, une adresse, un téléphone, une catégorie (la catégorie 500 correspond aux EHPAD) et une entité juridique, c'est-à-dire la société, l'association ou l'organisme public qui le gère.</p>
+<p>FINESS est publié en open data sous Licence Ouverte 2.0 : vous pouvez le réutiliser, y compris pour un usage commercial, à condition de citer la source.</p>
+
+<h2>Méthode 1 : l'annuaire officiel, pour quelques établissements</h2>
+<p>Le portail public <a href="https://www.pour-les-personnes-agees.gouv.fr/">pour-les-personnes-agees.gouv.fr</a> permet de chercher les EHPAD autour d'une adresse, avec leurs tarifs. C'est l'outil idéal pour une famille qui cherche une place.</p>
+<p>Pour un usage professionnel, il montre vite ses limites : il faut ouvrir les fiches une par une, et il n'est pas conçu pour exporter une liste vers Excel. Pour 10 établissements, ça va. Pour 300, c'est une journée de copier-coller.</p>
+
+<h2>Méthode 2 : télécharger le fichier FINESS sur data.gouv.fr</h2>
+<p>L'Agence du numérique en santé publie chaque jour le jeu de données <a href="https://www.data.gouv.fr/datasets/finess-structures-1">FINESS Structures</a> sur data.gouv.fr. Il contient tous les établissements sanitaires et sociaux de France.</p>
+<ol>
+<li>Téléchargez le fichier des établissements.</li>
+<li>Gardez les lignes dont la catégorie vaut 500 (EHPAD).</li>
+<li>Filtrez sur votre département.</li>
+<li>Gardez seulement les établissements ouverts.</li>
+</ol>
+<p>C'est gratuit et complet, mais le fichier est volumineux, les colonnes sont codées, et il ne dit rien de l'entreprise qui gère l'EHPAD : ni son effectif, ni son activité dans la base Sirene. Pour cela, il faut croiser avec la base Sirene de l'Insee, par exemple avec l'<a href="https://recherche-entreprises.api.gouv.fr">API Recherche d'entreprises</a>.</p>
+
+<h2>Méthode 3 : un outil qui fait tout en quelques minutes</h2>
+<p>L'outil <a href="https://apify.com/frscrape/french-healthcare-establishments">French Healthcare Directory</a> de frscrape fait les étapes de la méthode 2 à votre place. Vous cochez « EHPAD », vous choisissez un ou plusieurs départements, et vous obtenez un fichier Excel ou CSV avec, pour chaque établissement :</p>
+<ul>
+<li>le nom, l'adresse, le téléphone et les coordonnées GPS ;</li>
+<li>le numéro FINESS ;</li>
+<li>le gestionnaire, le secteur (public, privé commercial ou privé non lucratif) et la forme juridique ;</li>
+<li>le SIREN, le SIRET, le code NAF et la tranche d'effectif de l'entreprise, tirés de Sirene.</li>
+</ul>
+<p>Le prix est de 2 $ pour 1 000 établissements, sans abonnement, et le plan gratuit d'Apify suffit pour essayer. Vous pouvez voir <a href="liste-ehpad-paris.html">un échantillon gratuit de 20 EHPAD parisiens</a> avant de vous lancer.</p>
+
+<h2>Comparatif</h2>
+<div class="table-box"><table><thead><tr><th>Méthode</th><th>Prix</th><th>Effort</th><th>Idéal pour</th></tr></thead><tbody>
+<tr><td>Annuaire officiel pour-les-personnes-agees.gouv.fr</td><td>Gratuit</td><td>Fiche par fiche, sans export prévu</td><td>Chercher quelques EHPAD près de chez soi</td></tr>
+<tr><td>Fichier FINESS sur data.gouv.fr</td><td>Gratuit</td><td>Fichier national à filtrer soi-même, codes à décoder</td><td>Analyse avec un tableur ou du code</td></tr>
+<tr><td>Outil frscrape (Apify)</td><td>2 $ pour 1 000 lignes</td><td>Prêt en quelques minutes, déjà filtré et complété</td><td>Prospection, fichier commercial, carte</td></tr>
+</tbody></table></div>
+
+<h2>Est-ce légal de prospecter avec cette liste ?</h2>
+<p>Les données FINESS et Sirene sont publiques et réutilisables sous Licence Ouverte 2.0. Quelques règles de bon sens s'appliquent tout de même :</p>
+<ul>
+<li><b>Établissements, pas personnes.</b> Une liste d'établissements n'est pas un fichier de personnes. Évitez d'y ajouter des noms de directeurs ou des adresses e-mail nominatives trouvées ailleurs : ce sont des données personnelles, soumises au RGPD.</li>
+<li><b>Respectez les refus.</b> Une entreprise peut demander dans Sirene que ses données ne servent pas à la prospection commerciale. L'outil frscrape exclut ces entreprises, ce qui retire d'ailleurs une partie des EHPAD de certains grands groupes.</li>
+<li><b>Citez la source</b> si vous republiez les données, par exemple « Source : FINESS, Agence du numérique en santé ; Insee, base Sirene ».</li>
+</ul>
+<p class="note">Ce guide donne des repères généraux, ce n'est pas un conseil juridique.</p>
+
+<div class="cta">
+<h2>Essayer avec votre département</h2>
+<p>Commencez par l'exemple déjà réglé sur Paris, puis changez le département.</p>
+<a class="btn" href="https://apify.com/frscrape/french-healthcare-establishments/examples/ehpad-nursing-homes-paris">Ouvrir l'outil (EHPAD de Paris)</a>
+<a class="btn ghost" href="liste-ehpad-paris.html">Voir l'échantillon gratuit</a>
+</div>
+
+<h2>Et les autres établissements de santé ?</h2>
+<p>La même méthode marche pour les <a href="liste-pharmacies-rhone.html">pharmacies</a>, les <a href="cliniques-bouches-du-rhone.html">cliniques et hôpitaux</a>, les laboratoires d'analyses et les centres de santé : ils sont tous dans FINESS, et l'outil les propose en cases à cocher.</p>
+</article>
+
+</main>
+<footer><div class="wrap">
+<p>Listes construites uniquement à partir de données publiques ouvertes, publiées sous <a href="https://www.etalab.gouv.fr/licence-ouverte-open-licence/">Licence Ouverte 2.0</a>. Aucune donnée personnelle : les entrepreneurs individuels et les entreprises qui ont refusé la réutilisation commerciale de leurs données Sirene sont exclus.</p>
+<p>Les outils sont hébergés sur Apify, une plateforme d'automatisation : <a href="https://apify.com/frscrape">voir tous les outils frscrape</a>.</p>
+</div></footer>
+</body>
+</html>

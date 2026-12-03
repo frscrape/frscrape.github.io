@@ -79,7 +79,7 @@ def dataset_ld(name, desc, csvname, place, source):
                               "contentUrl": f"{BASE}/echantillons/{csvname}"}]}
 
 def related(path):
-    return "".join(f'<li><a href="{p}">{E(t)}</a> : {E(d)}</li>' for p, t, d, g in PAGES if p != path)
+    return "".join(f'<li><a href="{p}">{E(t)}</a> : {E(d)}</li>' for p, t, d, g in PAGES if p != path) + '<li><a href="guide-liste-ehpad-departement.html">Guide : comment obtenir la liste des EHPAD d\'un département</a></li>'
 
 def page(path, title, desc, h1, lead, facts, tbl_html, csvname, sample_note, actor_url, task_url, task_label,
          price_line, full_fields, faq, sources_html, jsonld):
@@ -344,6 +344,78 @@ page("hotels-5-etoiles-paris.html",
      "Hébergements touristiques classés (Atout France), via data.gouv.fr, et " + SIRENE + ". Licence Ouverte 2.0.",
      dataset_ld("Hôtels 5 étoiles à Paris (échantillon)", d, "hotels-5-etoiles-paris-20-lignes.csv", "Paris", "https://www.data.gouv.fr/fr/datasets/hebergements-touristiques-classes-en-france/"))
 
+# ---------- Article : guide EHPAD ----------
+ART = "guide-liste-ehpad-departement.html"
+art_title = "Comment obtenir la liste des EHPAD d'un département (gratuit et légal)"
+art_desc = "Trois façons d'obtenir la liste des EHPAD d'un département avec adresse, téléphone et gestionnaire : l'annuaire officiel, le fichier FINESS sur data.gouv.fr, ou un outil prêt à l'emploi. Ce qui est légal pour prospecter."
+cmp_rows = [
+    ["Annuaire officiel pour-les-personnes-agees.gouv.fr", "Gratuit", "Fiche par fiche, sans export prévu", "Chercher quelques EHPAD près de chez soi"],
+    ["Fichier FINESS sur data.gouv.fr", "Gratuit", "Fichier national à filtrer soi-même, codes à décoder", "Analyse avec un tableur ou du code"],
+    ["Outil frscrape (Apify)", "2 $ pour 1 000 lignes", "Prêt en quelques minutes, déjà filtré et complété", "Prospection, fichier commercial, carte"],
+]
+body = f"""
+<article>
+<h1>{E(art_title)}</h1>
+<p class="note">Guide publié le 3 décembre 2026 · frscrape</p>
+<p class="lead">Vous vendez du matériel médical, des repas, des formations ou un logiciel aux maisons de retraite ? Vous préparez une étude de marché sur le grand âge ? Il vous faut d'abord une liste fiable des EHPAD de votre zone. Bonne nouvelle : ces données sont publiques. Voici trois façons de les obtenir, de la plus simple à la plus complète.</p>
+
+<h2>Ce qu'il faut savoir avant de commencer</h2>
+<p>Un EHPAD (établissement d'hébergement pour personnes âgées dépendantes) est un établissement médico-social. À ce titre, il est enregistré dans <b>FINESS</b>, le Fichier national des établissements sanitaires et sociaux, tenu par le ministère de la Santé. Chaque établissement y a un numéro, une adresse, un téléphone, une catégorie (la catégorie 500 correspond aux EHPAD) et une entité juridique, c'est-à-dire la société, l'association ou l'organisme public qui le gère.</p>
+<p>FINESS est publié en open data sous Licence Ouverte 2.0 : vous pouvez le réutiliser, y compris pour un usage commercial, à condition de citer la source.</p>
+
+<h2>Méthode 1 : l'annuaire officiel, pour quelques établissements</h2>
+<p>Le portail public <a href="https://www.pour-les-personnes-agees.gouv.fr/">pour-les-personnes-agees.gouv.fr</a> permet de chercher les EHPAD autour d'une adresse, avec leurs tarifs. C'est l'outil idéal pour une famille qui cherche une place.</p>
+<p>Pour un usage professionnel, il montre vite ses limites : il faut ouvrir les fiches une par une, et il n'est pas conçu pour exporter une liste vers Excel. Pour 10 établissements, ça va. Pour 300, c'est une journée de copier-coller.</p>
+
+<h2>Méthode 2 : télécharger le fichier FINESS sur data.gouv.fr</h2>
+<p>L'Agence du numérique en santé publie chaque jour le jeu de données <a href="https://www.data.gouv.fr/datasets/finess-structures-1">FINESS Structures</a> sur data.gouv.fr. Il contient tous les établissements sanitaires et sociaux de France.</p>
+<ol>
+<li>Téléchargez le fichier des établissements.</li>
+<li>Gardez les lignes dont la catégorie vaut 500 (EHPAD).</li>
+<li>Filtrez sur votre département.</li>
+<li>Gardez seulement les établissements ouverts.</li>
+</ol>
+<p>C'est gratuit et complet, mais le fichier est volumineux, les colonnes sont codées, et il ne dit rien de l'entreprise qui gère l'EHPAD : ni son effectif, ni son activité dans la base Sirene. Pour cela, il faut croiser avec la base Sirene de l'Insee, par exemple avec l'<a href="https://recherche-entreprises.api.gouv.fr">API Recherche d'entreprises</a>.</p>
+
+<h2>Méthode 3 : un outil qui fait tout en quelques minutes</h2>
+<p>L'outil <a href="https://apify.com/frscrape/french-healthcare-establishments">French Healthcare Directory</a> de frscrape fait les étapes de la méthode 2 à votre place. Vous cochez « EHPAD », vous choisissez un ou plusieurs départements, et vous obtenez un fichier Excel ou CSV avec, pour chaque établissement :</p>
+<ul>
+<li>le nom, l'adresse, le téléphone et les coordonnées GPS ;</li>
+<li>le numéro FINESS ;</li>
+<li>le gestionnaire, le secteur (public, privé commercial ou privé non lucratif) et la forme juridique ;</li>
+<li>le SIREN, le SIRET, le code NAF et la tranche d'effectif de l'entreprise, tirés de Sirene.</li>
+</ul>
+<p>Le prix est de 2 $ pour 1 000 établissements, sans abonnement, et le plan gratuit d'Apify suffit pour essayer. Vous pouvez voir <a href="liste-ehpad-paris.html">un échantillon gratuit de 20 EHPAD parisiens</a> avant de vous lancer.</p>
+
+<h2>Comparatif</h2>
+{table(["Méthode", "Prix", "Effort", "Idéal pour"], cmp_rows)}
+
+<h2>Est-ce légal de prospecter avec cette liste ?</h2>
+<p>Les données FINESS et Sirene sont publiques et réutilisables sous Licence Ouverte 2.0. Quelques règles de bon sens s'appliquent tout de même :</p>
+<ul>
+<li><b>Établissements, pas personnes.</b> Une liste d'établissements n'est pas un fichier de personnes. Évitez d'y ajouter des noms de directeurs ou des adresses e-mail nominatives trouvées ailleurs : ce sont des données personnelles, soumises au RGPD.</li>
+<li><b>Respectez les refus.</b> Une entreprise peut demander dans Sirene que ses données ne servent pas à la prospection commerciale. L'outil frscrape exclut ces entreprises, ce qui retire d'ailleurs une partie des EHPAD de certains grands groupes.</li>
+<li><b>Citez la source</b> si vous republiez les données, par exemple « Source : FINESS, Agence du numérique en santé ; Insee, base Sirene ».</li>
+</ul>
+<p class="note">Ce guide donne des repères généraux, ce n'est pas un conseil juridique.</p>
+
+<div class="cta">
+<h2>Essayer avec votre département</h2>
+<p>Commencez par l'exemple déjà réglé sur Paris, puis changez le département.</p>
+<a class="btn" href="https://apify.com/frscrape/french-healthcare-establishments/examples/ehpad-nursing-homes-paris">Ouvrir l'outil (EHPAD de Paris)</a>
+<a class="btn ghost" href="liste-ehpad-paris.html">Voir l'échantillon gratuit</a>
+</div>
+
+<h2>Et les autres établissements de santé ?</h2>
+<p>La même méthode marche pour les <a href="liste-pharmacies-rhone.html">pharmacies</a>, les <a href="cliniques-bouches-du-rhone.html">cliniques et hôpitaux</a>, les laboratoires d'analyses et les centres de santé : ils sont tous dans FINESS, et l'outil les propose en cases à cocher.</p>
+</article>
+"""
+art_ld = {"@context": "https://schema.org", "@type": "Article", "headline": art_title, "description": art_desc,
+          "datePublished": "2026-12-03", "inLanguage": "fr",
+          "author": {"@type": "Organization", "name": "frscrape", "url": "https://apify.com/frscrape"},
+          "mainEntityOfPage": f"{BASE}/{ART}"}
+open(f"{OUT}/{ART}", "w", encoding="utf-8").write(layout(ART, art_title, art_desc, body, art_ld))
+
 # ---------- Index ----------
 others = [
     ("french-companies-search", "Entreprises par activité (code NAF), département et effectif"),
@@ -360,6 +432,8 @@ body = f"""
 <p class="lead">Des listes prêtes à l'emploi d'EHPAD, de pharmacies, de cliniques, de centres de contrôle technique, de transporteurs, de restaurants, de boulangeries et d'hôtels, construites à partir des bases ouvertes de l'État (FINESS, Sirene, DGCCRF, Alim'confiance, Atout France, registre des transporteurs). Chaque page montre un échantillon gratuit de 20 lignes, et vous générez la liste complète pour votre zone en quelques minutes.</p>
 <h2 id="listes">Listes avec échantillon gratuit</h2>
 {c_html}
+<h2>Guides</h2>
+<ul><li><a href="guide-liste-ehpad-departement.html">Comment obtenir la liste des EHPAD d'un département (gratuit et légal)</a></li></ul>
 <h2>Autres outils sur les entreprises</h2>
 <ul>{o_html}</ul>
 <h2>Pourquoi ces listes</h2>
@@ -375,7 +449,7 @@ open(f"{OUT}/index.html", "w", encoding="utf-8").write(layout("index.html",
     "Listes d'EHPAD, de pharmacies, de cliniques, de centres de contrôle technique, de transporteurs, de restaurants et d'hôtels en France, à partir des données publiques officielles. Échantillons gratuits de 20 lignes.", body))
 
 open(f"{OUT}/robots.txt", "w").write(f"User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n")
-urls = [BASE + "/"] + [BASE + "/" + p[0] for p in PAGES]
+urls = [BASE + "/"] + [BASE + "/" + p[0] for p in PAGES] + [BASE + "/guide-liste-ehpad-departement.html"]
 open(f"{OUT}/sitemap.xml", "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"<url><loc>{u}</loc><lastmod>2026-12-03</lastmod></url>\n" for u in urls) + "</urlset>\n")
 import shutil; shutil.copy("style.css", f"{OUT}/style.css")
 open(f"{OUT}/.nojekyll", "w").write("")
