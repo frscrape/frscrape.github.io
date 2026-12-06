@@ -476,6 +476,8 @@ body = f"""
 <p>Les centres de contrôle technique agréés déclarent leurs prix à l'administration. Ces prix sont publiés en open data par le ministère de l'Économie (DGCCRF) dans le jeu de données <a href="https://data.economie.gouv.fr/explore/dataset/prix-controle-technique/">Prix des contrôles techniques</a>, sous Licence Ouverte. Nous avons gardé le prix de la visite pour une voiture particulière essence, centre par centre, puis calculé pour chaque département le prix le plus bas, le prix médian, le prix le plus haut et la moyenne.</p>
 <p>Le <b>prix médian</b> est le prix du milieu : la moitié des centres sont moins chers, l'autre moitié plus chers. Il est plus parlant que la moyenne, car un seul centre très cher ne le fait pas bouger.</p>
 
+<p><b>Vous cherchez juste un centre pas cher près de chez vous ?</b> Le service public gratuit <a href="https://prix.conso.gouv.fr/controle-technique">prix.conso.gouv.fr/controle-technique</a> affiche les centres et leurs tarifs sur une carte. C'est l'outil le plus simple pour un particulier.</p>
+
 <h2>Les départements où le contrôle technique est le moins cher</h2>
 <ul>{liste(top_bas)}</ul>
 <h2>Les départements où il est le plus cher</h2>
@@ -511,8 +513,8 @@ body = f"""
 </ul>
 
 <div class="cta">
-<h2>Le prix de chaque centre, près de chez vous</h2>
-<p>Ce tableau donne des moyennes. Pour voir les centres un par un, avec leur adresse, leur téléphone et leurs prix pour chaque énergie, l'outil <a href="https://apify.com/frscrape/french-vehicle-inspection-centres">French Vehicle Inspection Centres</a> de frscrape génère la liste de votre département, triée du moins cher au plus cher. Le prix est de 3 $ pour 1 000 centres, et le plan gratuit d'Apify suffit pour essayer.</p>
+<h2>Besoin du fichier de tous les centres ?</h2>
+<p>Pour les professionnels (gestionnaires de flottes, garages, comparateurs, études de marché) qui ont besoin d'un fichier complet plutôt que d'une carte : l'outil <a href="https://apify.com/frscrape/french-vehicle-inspection-centres">French Vehicle Inspection Centres</a> de frscrape génère la liste des centres d'un ou plusieurs départements, avec leur adresse, leur téléphone, leur SIRET et leurs prix pour chaque énergie, triée du moins cher au plus cher. Le prix est de 3 $ pour 1 000 centres, et le plan gratuit d'Apify suffit pour essayer.</p>
 <a class="btn" href="https://apify.com/frscrape/french-vehicle-inspection-centres/examples/cheapest-controle-technique-centres-in-paris">Les moins chers à Paris et en petite couronne</a>
 <a class="btn ghost" href="https://apify.com/frscrape/french-vehicle-inspection-centres/examples/controle-technique-centres-in-lyon-and-the-rhone-with-prices">Lyon et le Rhône</a>
 <a class="btn ghost" href="https://apify.com/frscrape/french-vehicle-inspection-centres/examples/cheapest-controle-technique-centres-in-marseille">Marseille</a>
