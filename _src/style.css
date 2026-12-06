@@ -40,3 +40,4 @@ main > h3{font-size:16px;text-transform:uppercase;letter-spacing:.04em;color:var
 article{max-width:820px}
 article p,article li{font-size:17px}
 article th,article td{white-space:normal}
+article .facts{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}

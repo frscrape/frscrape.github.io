@@ -1,0 +1,915 @@
+{
+"extrait": "2026-12-06",
+"vehicule": "Voiture particulière essence",
+"rows": [
+{
+"code": "01",
+"nom": "AIN",
+"centres": 76,
+"min": 70.0,
+"mediane": 85.0,
+"max": 100.0,
+"moyenne": 85.8
+},
+{
+"code": "02",
+"nom": "AISNE",
+"centres": 54,
+"min": 68.0,
+"mediane": 79.0,
+"max": 87.0,
+"moyenne": 78.4
+},
+{
+"code": "03",
+"nom": "ALLIER",
+"centres": 55,
+"min": 65.0,
+"mediane": 80.0,
+"max": 100.0,
+"moyenne": 78.8
+},
+{
+"code": "04",
+"nom": "ALPES-DE-HAUTE-PROVENCE",
+"centres": 22,
+"min": 87.0,
+"mediane": 90.0,
+"max": 100.0,
+"moyenne": 91.0
+},
+{
+"code": "05",
+"nom": "HAUTES-ALPES",
+"centres": 21,
+"min": 78.0,
+"mediane": 88.0,
+"max": 96.0,
+"moyenne": 87.1
+},
+{
+"code": "06",
+"nom": "ALPES-MARITIMES",
+"centres": 82,
+"min": 74.0,
+"mediane": 90.5,
+"max": 104.0,
+"moyenne": 90.7
+},
+{
+"code": "07",
+"nom": "ARDECHE",
+"centres": 42,
+"min": 65.0,
+"mediane": 80.0,
+"max": 95.0,
+"moyenne": 81.4
+},
+{
+"code": "08",
+"nom": "ARDENNES",
+"centres": 34,
+"min": 75.0,
+"mediane": 78.5,
+"max": 90.0,
+"moyenne": 79.1
+},
+{
+"code": "09",
+"nom": "ARIEGE",
+"centres": 24,
+"min": 55.0,
+"mediane": 72.0,
+"max": 90.0,
+"moyenne": 72.7
+},
+{
+"code": "10",
+"nom": "AUBE",
+"centres": 43,
+"min": 80.0,
+"mediane": 92.0,
+"max": 96.0,
+"moyenne": 89.2
+},
+{
+"code": "11",
+"nom": "AUDE",
+"centres": 40,
+"min": 55.0,
+"mediane": 75.0,
+"max": 90.0,
+"moyenne": 75.7
+},
+{
+"code": "12",
+"nom": "AVEYRON",
+"centres": 53,
+"min": 50.0,
+"mediane": 77.0,
+"max": 85.0,
+"moyenne": 76.1
+},
+{
+"code": "13",
+"nom": "BOUCHES-DU-RHONE",
+"centres": 128,
+"min": 65.0,
+"mediane": 85.0,
+"max": 99.0,
+"moyenne": 84.2
+},
+{
+"code": "14",
+"nom": "CALVADOS",
+"centres": 82,
+"min": 60.0,
+"mediane": 75.0,
+"max": 86.0,
+"moyenne": 76.4
+},
+{
+"code": "15",
+"nom": "CANTAL",
+"centres": 17,
+"min": 61.0,
+"mediane": 72.0,
+"max": 89.0,
+"moyenne": 74.8
+},
+{
+"code": "16",
+"nom": "CHARENTE",
+"centres": 41,
+"min": 65.0,
+"mediane": 78.0,
+"max": 90.0,
+"moyenne": 77.2
+},
+{
+"code": "17",
+"nom": "CHARENTE-MARITIME",
+"centres": 74,
+"min": 65.0,
+"mediane": 79.0,
+"max": 98.0,
+"moyenne": 79.3
+},
+{
+"code": "18",
+"nom": "CHER",
+"centres": 50,
+"min": 63.0,
+"mediane": 78.0,
+"max": 85.0,
+"moyenne": 76.4
+},
+{
+"code": "19",
+"nom": "CORREZE",
+"centres": 28,
+"min": 70.0,
+"mediane": 78.5,
+"max": 89.0,
+"moyenne": 78.9
+},
+{
+"code": "21",
+"nom": "COTE-D'OR",
+"centres": 65,
+"min": 69.0,
+"mediane": 85.0,
+"max": 93.0,
+"moyenne": 83.5
+},
+{
+"code": "22",
+"nom": "COTES-D'ARMOR",
+"centres": 68,
+"min": 68.0,
+"mediane": 84.0,
+"max": 92.0,
+"moyenne": 82.6
+},
+{
+"code": "23",
+"nom": "CREUSE",
+"centres": 17,
+"min": 76.0,
+"mediane": 81.0,
+"max": 85.0,
+"moyenne": 82.1
+},
+{
+"code": "24",
+"nom": "DORDOGNE",
+"centres": 51,
+"min": 60.0,
+"mediane": 79.0,
+"max": 87.0,
+"moyenne": 77.5
+},
+{
+"code": "25",
+"nom": "DOUBS",
+"centres": 63,
+"min": 60.0,
+"mediane": 80.0,
+"max": 96.0,
+"moyenne": 80.0
+},
+{
+"code": "26",
+"nom": "DROME",
+"centres": 49,
+"min": 58.0,
+"mediane": 85.0,
+"max": 90.0,
+"moyenne": 83.0
+},
+{
+"code": "27",
+"nom": "EURE",
+"centres": 80,
+"min": 55.0,
+"mediane": 80.0,
+"max": 86.0,
+"moyenne": 79.4
+},
+{
+"code": "28",
+"nom": "EURE-ET-LOIR",
+"centres": 49,
+"min": 60.0,
+"mediane": 79.0,
+"max": 90.0,
+"moyenne": 77.1
+},
+{
+"code": "29",
+"nom": "FINISTERE",
+"centres": 104,
+"min": 68.0,
+"mediane": 82.0,
+"max": 88.0,
+"moyenne": 81.3
+},
+{
+"code": "2A",
+"nom": "CORSE-DU-SUD",
+"centres": 7,
+"min": 75.0,
+"mediane": 97.0,
+"max": 100.0,
+"moyenne": 94.6
+},
+{
+"code": "2B",
+"nom": "HAUTE-CORSE",
+"centres": 16,
+"min": 50.0,
+"mediane": 90.0,
+"max": 100.0,
+"moyenne": 88.1
+},
+{
+"code": "30",
+"nom": "GARD",
+"centres": 79,
+"min": 59.0,
+"mediane": 79.0,
+"max": 100.0,
+"moyenne": 78.5
+},
+{
+"code": "31",
+"nom": "HAUTE-GARONNE",
+"centres": 136,
+"min": 59.0,
+"mediane": 80.0,
+"max": 95.0,
+"moyenne": 80.7
+},
+{
+"code": "32",
+"nom": "GERS",
+"centres": 30,
+"min": 57.0,
+"mediane": 75.0,
+"max": 80.0,
+"moyenne": 75.0
+},
+{
+"code": "33",
+"nom": "GIRONDE",
+"centres": 156,
+"min": 60.0,
+"mediane": 80.0,
+"max": 100.0,
+"moyenne": 78.4
+},
+{
+"code": "34",
+"nom": "HERAULT",
+"centres": 105,
+"min": 59.0,
+"mediane": 75.0,
+"max": 110.0,
+"moyenne": 75.4
+},
+{
+"code": "35",
+"nom": "ILLE-ET-VILAINE",
+"centres": 104,
+"min": 70.0,
+"mediane": 85.0,
+"max": 92.0,
+"moyenne": 83.5
+},
+{
+"code": "36",
+"nom": "INDRE",
+"centres": 28,
+"min": 71.0,
+"mediane": 82.0,
+"max": 90.0,
+"moyenne": 82.4
+},
+{
+"code": "37",
+"nom": "INDRE-ET-LOIRE",
+"centres": 73,
+"min": 69.0,
+"mediane": 79.0,
+"max": 87.0,
+"moyenne": 78.1
+},
+{
+"code": "38",
+"nom": "ISERE",
+"centres": 137,
+"min": 65.0,
+"mediane": 85.0,
+"max": 100.0,
+"moyenne": 83.9
+},
+{
+"code": "39",
+"nom": "JURA",
+"centres": 30,
+"min": 73.0,
+"mediane": 85.5,
+"max": 90.0,
+"moyenne": 85.1
+},
+{
+"code": "40",
+"nom": "LANDES",
+"centres": 57,
+"min": 59.0,
+"mediane": 75.0,
+"max": 95.0,
+"moyenne": 76.4
+},
+{
+"code": "41",
+"nom": "LOIR-ET-CHER",
+"centres": 37,
+"min": 72.0,
+"mediane": 80.0,
+"max": 90.0,
+"moyenne": 79.6
+},
+{
+"code": "42",
+"nom": "LOIRE",
+"centres": 69,
+"min": 55.0,
+"mediane": 72.0,
+"max": 95.0,
+"moyenne": 71.6
+},
+{
+"code": "43",
+"nom": "HAUTE-LOIRE",
+"centres": 29,
+"min": 57.0,
+"mediane": 75.0,
+"max": 83.0,
+"moyenne": 73.0
+},
+{
+"code": "44",
+"nom": "LOIRE-ATLANTIQUE",
+"centres": 127,
+"min": 75.0,
+"mediane": 88.0,
+"max": 108.0,
+"moyenne": 87.6
+},
+{
+"code": "45",
+"nom": "LOIRET",
+"centres": 75,
+"min": 50.0,
+"mediane": 70.0,
+"max": 82.0,
+"moyenne": 69.1
+},
+{
+"code": "46",
+"nom": "LOT",
+"centres": 20,
+"min": 67.0,
+"mediane": 77.0,
+"max": 86.0,
+"moyenne": 76.1
+},
+{
+"code": "47",
+"nom": "LOT-ET-GARONNE",
+"centres": 40,
+"min": 69.0,
+"mediane": 80.0,
+"max": 82.0,
+"moyenne": 77.6
+},
+{
+"code": "48",
+"nom": "LOZERE",
+"centres": 12,
+"min": 72.0,
+"mediane": 75.0,
+"max": 80.0,
+"moyenne": 76.8
+},
+{
+"code": "49",
+"nom": "MAINE-ET-LOIRE",
+"centres": 86,
+"min": 74.0,
+"mediane": 85.0,
+"max": 91.0,
+"moyenne": 84.4
+},
+{
+"code": "50",
+"nom": "MANCHE",
+"centres": 54,
+"min": 68.0,
+"mediane": 79.25,
+"max": 91.0,
+"moyenne": 79.2
+},
+{
+"code": "51",
+"nom": "MARNE",
+"centres": 56,
+"min": 67.0,
+"mediane": 81.0,
+"max": 97.0,
+"moyenne": 81.3
+},
+{
+"code": "52",
+"nom": "HAUTE-MARNE",
+"centres": 28,
+"min": 55.0,
+"mediane": 79.0,
+"max": 85.0,
+"moyenne": 76.8
+},
+{
+"code": "53",
+"nom": "MAYENNE",
+"centres": 33,
+"min": 69.0,
+"mediane": 79.0,
+"max": 83.0,
+"moyenne": 78.5
+},
+{
+"code": "54",
+"nom": "MEURTHE-ET-MOSELLE",
+"centres": 65,
+"min": 65.0,
+"mediane": 80.0,
+"max": 97.65,
+"moyenne": 80.3
+},
+{
+"code": "55",
+"nom": "MEUSE",
+"centres": 18,
+"min": 70.0,
+"mediane": 78.5,
+"max": 84.0,
+"moyenne": 77.5
+},
+{
+"code": "56",
+"nom": "MORBIHAN",
+"centres": 87,
+"min": 60.0,
+"mediane": 84.0,
+"max": 95.0,
+"moyenne": 83.2
+},
+{
+"code": "57",
+"nom": "MOSELLE",
+"centres": 94,
+"min": 45.0,
+"mediane": 74.0,
+"max": 90.0,
+"moyenne": 70.3
+},
+{
+"code": "58",
+"nom": "NIEVRE",
+"centres": 31,
+"min": 70.0,
+"mediane": 80.0,
+"max": 91.0,
+"moyenne": 80.4
+},
+{
+"code": "59",
+"nom": "NORD",
+"centres": 207,
+"min": 50.0,
+"mediane": 75.0,
+"max": 95.0,
+"moyenne": 74.5
+},
+{
+"code": "60",
+"nom": "OISE",
+"centres": 82,
+"min": 50.0,
+"mediane": 75.0,
+"max": 85.0,
+"moyenne": 75.0
+},
+{
+"code": "61",
+"nom": "ORNE",
+"centres": 33,
+"min": 68.0,
+"mediane": 78.0,
+"max": 84.0,
+"moyenne": 77.5
+},
+{
+"code": "62",
+"nom": "PAS-DE-CALAIS",
+"centres": 119,
+"min": 45.0,
+"mediane": 73.0,
+"max": 85.0,
+"moyenne": 73.1
+},
+{
+"code": "63",
+"nom": "PUY-DE-DOME",
+"centres": 63,
+"min": 67.0,
+"mediane": 80.0,
+"max": 89.0,
+"moyenne": 79.7
+},
+{
+"code": "64",
+"nom": "PYRENEES-ATLANTIQUES",
+"centres": 72,
+"min": 70.0,
+"mediane": 76.0,
+"max": 97.0,
+"moyenne": 80.6
+},
+{
+"code": "65",
+"nom": "HAUTES-PYRENEES",
+"centres": 30,
+"min": 70.0,
+"mediane": 80.0,
+"max": 83.0,
+"moyenne": 78.2
+},
+{
+"code": "66",
+"nom": "PYRENEES-ORIENTALES",
+"centres": 56,
+"min": 49.0,
+"mediane": 79.0,
+"max": 88.0,
+"moyenne": 77.5
+},
+{
+"code": "67",
+"nom": "BAS-RHIN",
+"centres": 80,
+"min": 53.0,
+"mediane": 80.0,
+"max": 120.0,
+"moyenne": 81.0
+},
+{
+"code": "68",
+"nom": "HAUT-RHIN",
+"centres": 67,
+"min": 60.0,
+"mediane": 84.0,
+"max": 99.0,
+"moyenne": 82.1
+},
+{
+"code": "69",
+"nom": "RHONE",
+"centres": 151,
+"min": 60.0,
+"mediane": 85.0,
+"max": 98.0,
+"moyenne": 83.6
+},
+{
+"code": "70",
+"nom": "HAUTE-SAONE",
+"centres": 33,
+"min": 69.0,
+"mediane": 80.0,
+"max": 86.0,
+"moyenne": 79.7
+},
+{
+"code": "71",
+"nom": "SAONE-ET-LOIRE",
+"centres": 67,
+"min": 68.0,
+"mediane": 84.0,
+"max": 95.0,
+"moyenne": 82.5
+},
+{
+"code": "72",
+"nom": "SARTHE",
+"centres": 64,
+"min": 70.0,
+"mediane": 80.0,
+"max": 87.0,
+"moyenne": 80.8
+},
+{
+"code": "73",
+"nom": "SAVOIE",
+"centres": 48,
+"min": 79.0,
+"mediane": 90.5,
+"max": 117.0,
+"moyenne": 91.4
+},
+{
+"code": "74",
+"nom": "HAUTE-SAVOIE",
+"centres": 71,
+"min": 75.0,
+"mediane": 100.0,
+"max": 125.0,
+"moyenne": 102.7
+},
+{
+"code": "75",
+"nom": "PARIS",
+"centres": 15,
+"min": 88.0,
+"mediane": 90.0,
+"max": 95.0,
+"moyenne": 91.3
+},
+{
+"code": "76",
+"nom": "SEINE-MARITIME",
+"centres": 110,
+"min": 60.0,
+"mediane": 80.0,
+"max": 89.0,
+"moyenne": 79.6
+},
+{
+"code": "77",
+"nom": "SEINE-ET-MARNE",
+"centres": 103,
+"min": 45.0,
+"mediane": 79.0,
+"max": 85.0,
+"moyenne": 76.7
+},
+{
+"code": "78",
+"nom": "YVELINES",
+"centres": 94,
+"min": 60.0,
+"mediane": 79.0,
+"max": 92.0,
+"moyenne": 78.1
+},
+{
+"code": "79",
+"nom": "DEUX-SEVRES",
+"centres": 42,
+"min": 60.0,
+"mediane": 76.5,
+"max": 90.0,
+"moyenne": 76.6
+},
+{
+"code": "80",
+"nom": "SOMME",
+"centres": 54,
+"min": 70.0,
+"mediane": 78.0,
+"max": 85.0,
+"moyenne": 78.0
+},
+{
+"code": "81",
+"nom": "TARN",
+"centres": 43,
+"min": 65.0,
+"mediane": 85.0,
+"max": 100.0,
+"moyenne": 81.7
+},
+{
+"code": "82",
+"nom": "TARN-ET-GARONNE",
+"centres": 40,
+"min": 60.0,
+"mediane": 80.0,
+"max": 85.0,
+"moyenne": 78.1
+},
+{
+"code": "83",
+"nom": "VAR",
+"centres": 106,
+"min": 57.0,
+"mediane": 85.0,
+"max": 99.0,
+"moyenne": 83.5
+},
+{
+"code": "84",
+"nom": "VAUCLUSE",
+"centres": 59,
+"min": 58.0,
+"mediane": 80.0,
+"max": 90.0,
+"moyenne": 80.9
+},
+{
+"code": "85",
+"nom": "VENDEE",
+"centres": 83,
+"min": 69.0,
+"mediane": 80.0,
+"max": 91.0,
+"moyenne": 80.8
+},
+{
+"code": "86",
+"nom": "VIENNE",
+"centres": 56,
+"min": 69.0,
+"mediane": 80.0,
+"max": 85.0,
+"moyenne": 79.1
+},
+{
+"code": "87",
+"nom": "HAUTE-VIENNE",
+"centres": 49,
+"min": 62.0,
+"mediane": 79.0,
+"max": 85.0,
+"moyenne": 76.2
+},
+{
+"code": "88",
+"nom": "VOSGES",
+"centres": 48,
+"min": 79.0,
+"mediane": 85.0,
+"max": 90.0,
+"moyenne": 84.4
+},
+{
+"code": "89",
+"nom": "YONNE",
+"centres": 52,
+"min": 59.0,
+"mediane": 79.0,
+"max": 91.0,
+"moyenne": 77.6
+},
+{
+"code": "90",
+"nom": "TERRITOIRE DE BELFORT",
+"centres": 16,
+"min": 75.0,
+"mediane": 80.0,
+"max": 85.0,
+"moyenne": 80.4
+},
+{
+"code": "91",
+"nom": "ESSONNE",
+"centres": 94,
+"min": 65.0,
+"mediane": 85.0,
+"max": 100.0,
+"moyenne": 83.3
+},
+{
+"code": "92",
+"nom": "HAUTS-DE-SEINE",
+"centres": 34,
+"min": 70.0,
+"mediane": 88.0,
+"max": 99.0,
+"moyenne": 86.8
+},
+{
+"code": "93",
+"nom": "SEINE-SAINT-DENIS",
+"centres": 85,
+"min": 65.0,
+"mediane": 79.0,
+"max": 100.0,
+"moyenne": 78.7
+},
+{
+"code": "94",
+"nom": "VAL-DE-MARNE",
+"centres": 59,
+"min": 69.0,
+"mediane": 85.0,
+"max": 92.0,
+"moyenne": 82.9
+},
+{
+"code": "95",
+"nom": "VAL-D'OISE",
+"centres": 85,
+"min": 60.0,
+"mediane": 77.0,
+"max": 89.0,
+"moyenne": 77.0
+},
+{
+"code": "971",
+"nom": "GUADELOUPE",
+"centres": 27,
+"min": 75.0,
+"mediane": 90.0,
+"max": 100.0,
+"moyenne": 87.7
+},
+{
+"code": "972",
+"nom": "MARTINIQUE",
+"centres": 42,
+"min": 70.0,
+"mediane": 79.0,
+"max": 90.0,
+"moyenne": 78.3
+},
+{
+"code": "973",
+"nom": "GUYANE",
+"centres": 5,
+"min": 75.0,
+"mediane": 85.0,
+"max": 90.0,
+"moyenne": 84.0
+},
+{
+"code": "974",
+"nom": "REUNION",
+"centres": 61,
+"min": 60.0,
+"mediane": 89.0,
+"max": 95.0,
+"moyenne": 87.9
+},
+{
+"code": "976",
+"nom": "MAYOTTE",
+"centres": 1,
+"min": 90.0,
+"mediane": 90.0,
+"max": 90.0,
+"moyenne": 90.0
+}
+]
+}

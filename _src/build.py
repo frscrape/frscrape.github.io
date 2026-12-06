@@ -78,8 +78,14 @@ def dataset_ld(name, desc, csvname, place, source):
             "distribution": [{"@type": "DataDownload", "encodingFormat": "text/csv",
                               "contentUrl": f"{BASE}/echantillons/{csvname}"}]}
 
+# (fichier, titre) des guides et articles
+GUIDES = [
+    ("prix-controle-technique-par-departement.html", "Prix du contrôle technique en 2026, département par département"),
+    ("guide-liste-ehpad-departement.html", "Comment obtenir la liste des EHPAD d'un département (gratuit et légal)"),
+]
+
 def related(path):
-    return "".join(f'<li><a href="{p}">{E(t)}</a> : {E(d)}</li>' for p, t, d, g in PAGES if p != path) + '<li><a href="guide-liste-ehpad-departement.html">Guide : comment obtenir la liste des EHPAD d\'un département</a></li>'
+    return "".join(f'<li><a href="{p}">{E(t)}</a> : {E(d)}</li>' for p, t, d, g in PAGES if p != path) + "".join(f'<li><a href="{p}">Guide : {E(t)}</a></li>' for p, t in GUIDES if p != path)
 
 def page(path, title, desc, h1, lead, facts, tbl_html, csvname, sample_note, actor_url, task_url, task_label,
          price_line, full_fields, faq, sources_html, jsonld):
@@ -416,6 +422,115 @@ art_ld = {"@context": "https://schema.org", "@type": "Article", "headline": art_
           "mainEntityOfPage": f"{BASE}/{ART}"}
 open(f"{OUT}/{ART}", "w", encoding="utf-8").write(layout(ART, art_title, art_desc, body, art_ld))
 
+
+# ---------- Article : prix du contrôle technique par département ----------
+ART2 = "prix-controle-technique-par-departement.html"
+ct = json.load(open("data/ct-departements.json"))
+ACC = {"Ardeche": "Ardèche", "Ariege": "Ariège", "Rhone": "Rhône", "Cote": "Côte", "Cotes": "Côtes", "Correze": "Corrèze",
+       "Drome": "Drôme", "Finistere": "Finistère", "Herault": "Hérault", "Isere": "Isère", "Lozere": "Lozère",
+       "Nievre": "Nièvre", "Dome": "Dôme", "Pyrenees": "Pyrénées", "Saone": "Saône", "Sevres": "Sèvres",
+       "Vendee": "Vendée", "Reunion": "La Réunion"}
+def nom_dep(n):
+    out, mot = "", ""
+    for ch in n + "\0":
+        if ch in "- '\0":
+            if mot:
+                w = mot.lower() if mot.lower() in ("et", "de", "du", "d", "sur") and out else mot.capitalize()
+                out += ACC.get(w, w)
+            mot = ""
+            if ch != "\0": out += ch
+        else:
+            mot += ch
+    return out.replace("D'", "d'") if not out.startswith("D'") else out
+deps = ct["rows"]
+for r in deps: r["nomfr"] = nom_dep(r["nom"])
+def p(x):
+    x = float(x); return (f"{x:.0f}" if x == int(x) else f"{x:.1f}".replace(".", ",")) + " €"
+pas_chers = sorted([r for r in deps if r["centres"] >= 15], key=lambda r: (r["mediane"], r["moyenne"]))
+top_bas, top_haut = pas_chers[:5], pas_chers[-5:][::-1]
+villes = [("Paris", "75"), ("Hauts-de-Seine (Nanterre, Boulogne)", "92"), ("Seine-Saint-Denis (Saint-Denis, Montreuil)", "93"), ("Val-de-Marne (Créteil, Vitry)", "94"),
+          ("Lyon (Rhône)", "69"), ("Marseille (Bouches-du-Rhône)", "13"), ("Toulouse (Haute-Garonne)", "31"), ("Nice (Alpes-Maritimes)", "06"),
+          ("Nantes (Loire-Atlantique)", "44"), ("Montpellier (Hérault)", "34"), ("Strasbourg (Bas-Rhin)", "67"), ("Bordeaux (Gironde)", "33"), ("Lille (Nord)", "59")]
+by = {r["code"]: r for r in deps}
+v_rows = [[v, by[c]["centres"], p(by[c]["min"]), p(by[c]["mediane"]), p(by[c]["max"])] for v, c in villes]
+all_rows = [[r["code"], r["nomfr"], r["centres"], p(r["min"]), p(r["mediane"]), p(r["max"]), p(r["moyenne"])] for r in deps]
+hdr = ["Code", "Département", "Centres", "Prix le plus bas", "Prix médian", "Prix le plus haut", "Moyenne"]
+write_csv("prix-controle-technique-par-departement.csv", hdr, [[r["code"], r["nomfr"], r["centres"]] + [p(r[k])[:-2] for k in ("min", "mediane", "max", "moyenne")] for r in deps])
+def liste(rs): return "".join(f"<li><b>{E(r['nomfr'])}</b> : {p(r['mediane'])} (prix médian, {r['centres']} centres)</li>" for r in rs)
+art2_title = "Prix du contrôle technique en 2026 : le tarif département par département"
+art2_desc = "Combien coûte un contrôle technique en 2026 ? 80 € en prix médian pour une voiture essence, de 70 € dans le Loiret à 100 € en Haute-Savoie. Les prix de 6 137 centres, département par département, d'après les données officielles."
+body = f"""
+<article>
+<h1>Prix du contrôle technique en 2026 : le tarif département par département</h1>
+<p class="note">Article publié le 6 décembre 2026 · frscrape · données extraites le 6 décembre 2026</p>
+<p class="lead">Un contrôle technique de voiture essence coûte <b>80 €</b> en prix médian en France. Mais selon l'endroit où vous habitez, la facture va de 45 € à 125 €. Nous avons calculé les prix de <b>6 137 centres</b> à partir du fichier officiel des prix publié par le ministère de l'Économie. Voici ce qu'il faut retenir.</p>
+
+<div class="facts">
+<div class="fact"><b>80 €</b><span>prix médian en France (voiture essence)</span></div>
+<div class="fact"><b>70 € à 89 €</b><span>8 centres sur 10 sont dans cette fourchette</span></div>
+<div class="fact"><b>15 € à 30 €</b><span>contre-visite, prix médians mini et maxi</span></div>
+<div class="fact"><b>6 137</b><span>centres pris en compte</span></div>
+</div>
+
+<h2>D'où viennent ces prix ?</h2>
+<p>Les centres de contrôle technique agréés déclarent leurs prix à l'administration. Ces prix sont publiés en open data par le ministère de l'Économie (DGCCRF) dans le jeu de données <a href="https://data.economie.gouv.fr/explore/dataset/prix-controle-technique/">Prix des contrôles techniques</a>, sous Licence Ouverte. Nous avons gardé le prix de la visite pour une voiture particulière essence, centre par centre, puis calculé pour chaque département le prix le plus bas, le prix médian, le prix le plus haut et la moyenne.</p>
+<p>Le <b>prix médian</b> est le prix du milieu : la moitié des centres sont moins chers, l'autre moitié plus chers. Il est plus parlant que la moyenne, car un seul centre très cher ne le fait pas bouger.</p>
+
+<h2>Les départements où le contrôle technique est le moins cher</h2>
+<ul>{liste(top_bas)}</ul>
+<h2>Les départements où il est le plus cher</h2>
+<ul>{liste(top_haut)}</ul>
+<p>Paris est aussi parmi les plus chers ({p(by["75"]["mediane"])} en prix médian), mais compte seulement {by["75"]["centres"]} centres. Beaucoup de Parisiens passent en petite couronne : le prix médian est de {p(by["93"]["mediane"])} en Seine-Saint-Denis et de {p(by["94"]["mediane"])} dans le Val-de-Marne.</p>
+<p class="note">Classement limité aux départements d'au moins 15 centres, pour éviter qu'un ou deux centres ne faussent le résultat.</p>
+
+<h2>Dans les grandes villes</h2>
+{table(["Ville ou département", "Centres", "Le moins cher", "Prix médian", "Le plus cher"], v_rows, numcols=(1, 2, 3, 4))}
+<p>Dans un même département, l'écart entre le centre le moins cher et le plus cher est d'environ 30 € (valeur médiane). En Moselle, les prix vont de {p(by["57"]["min"])} à {p(by["57"]["max"])}. Comparer quelques centres autour de chez soi rapporte donc plus que de changer de département.</p>
+
+<h2>Diesel, hybride, électrique, GPL, moto : les écarts</h2>
+<ul>
+<li><b>Essence et diesel</b> : même prix médian, 80 €.</li>
+<li><b>Hybride et électrique</b> : environ 85 € en prix médian.</li>
+<li><b>Gaz (GPL ou GNV)</b> : 95 € en prix médian, dans les 4 409 centres qui le proposent.</li>
+<li><b>Moto</b> : 70 € en prix médian, dans les 1 122 centres qui contrôlent les deux-roues.</li>
+</ul>
+
+<h2>Et la contre-visite ?</h2>
+<p>Si votre voiture a une défaillance majeure, vous devez repasser une contre-visite. Les centres déclarent un prix minimum et un prix maximum, car le prix dépend des points à revérifier. En prix médian, la contre-visite coûte entre 15 € et 30 €. Environ 7 % des centres annoncent un prix minimum de 0 € : la contre-visite est alors gratuite dans le cas le plus simple.</p>
+
+<h2>Tous les départements</h2>
+<p>Voiture particulière essence, prix de la visite en euros TTC.</p>
+{table(hdr, all_rows, numcols=(2, 3, 4, 5, 6))}
+<p><a class="btn ghost" href="echantillons/prix-controle-technique-par-departement.csv" download>Télécharger ce tableau (CSV, Excel)</a></p>
+
+<h2>Les limites de ces chiffres</h2>
+<ul>
+<li>Ce sont les prix <b>déclarés</b> par les centres. Pour environ deux prix sur trois, la date d'application déclarée est antérieure à 2025 : le prix affiché sur place a pu changer. Appelez le centre avant de prendre rendez-vous.</li>
+<li>Les promotions en ligne ne sont pas comprises.</li>
+<li>Les départements avec très peu de centres (Corse-du-Sud, Guyane, Mayotte) sont à lire avec prudence.</li>
+</ul>
+
+<div class="cta">
+<h2>Le prix de chaque centre, près de chez vous</h2>
+<p>Ce tableau donne des moyennes. Pour voir les centres un par un, avec leur adresse, leur téléphone et leurs prix pour chaque énergie, l'outil <a href="https://apify.com/frscrape/french-vehicle-inspection-centres">French Vehicle Inspection Centres</a> de frscrape génère la liste de votre département, triée du moins cher au plus cher. Le prix est de 3 $ pour 1 000 centres, et le plan gratuit d'Apify suffit pour essayer.</p>
+<a class="btn" href="https://apify.com/frscrape/french-vehicle-inspection-centres/examples/cheapest-controle-technique-centres-in-paris">Les moins chers à Paris et en petite couronne</a>
+<a class="btn ghost" href="https://apify.com/frscrape/french-vehicle-inspection-centres/examples/controle-technique-centres-in-lyon-and-the-rhone-with-prices">Lyon et le Rhône</a>
+<a class="btn ghost" href="https://apify.com/frscrape/french-vehicle-inspection-centres/examples/cheapest-controle-technique-centres-in-marseille">Marseille</a>
+<p class="note">Échantillons gratuits : <a href="prix-controle-technique-paris.html">contrôle technique pas cher à Paris</a> et <a href="prix-controle-technique-lyon.html">prix du contrôle technique à Lyon</a>.</p>
+</div>
+
+<h2>Sources</h2>
+<p>Prix des contrôles techniques, ministère de l'Économie (DGCCRF), <a href="https://data.economie.gouv.fr/explore/dataset/prix-controle-technique/">data.economie.gouv.fr</a>, Licence Ouverte. Données extraites le 6 décembre 2026, calculs frscrape.</p>
+</article>
+"""
+art2_ld = {"@context": "https://schema.org", "@type": "Article", "headline": art2_title, "description": art2_desc,
+           "datePublished": "2026-12-06", "inLanguage": "fr",
+           "author": {"@type": "Organization", "name": "frscrape", "url": "https://apify.com/frscrape"},
+           "mainEntityOfPage": f"{BASE}/{ART2}"}
+ds2 = dataset_ld("Prix du contrôle technique par département (voiture essence, décembre 2026)", art2_desc,
+                 "prix-controle-technique-par-departement.csv", "France", "https://data.economie.gouv.fr/explore/dataset/prix-controle-technique/")
+open(f"{OUT}/{ART2}", "w", encoding="utf-8").write(layout(ART2, art2_title, art2_desc, body, [art2_ld, ds2]))
+
 # ---------- Index ----------
 others = [
     ("french-companies-search", "Entreprises par activité (code NAF), département et effectif"),
@@ -433,7 +548,7 @@ body = f"""
 <h2 id="listes">Listes avec échantillon gratuit</h2>
 {c_html}
 <h2>Guides</h2>
-<ul><li><a href="guide-liste-ehpad-departement.html">Comment obtenir la liste des EHPAD d'un département (gratuit et légal)</a></li></ul>
+<ul>{"".join(f'<li><a href="{p}">{E(t)}</a></li>' for p, t in GUIDES)}</ul>
 <h2>Autres outils sur les entreprises</h2>
 <ul>{o_html}</ul>
 <h2>Pourquoi ces listes</h2>
@@ -449,8 +564,8 @@ open(f"{OUT}/index.html", "w", encoding="utf-8").write(layout("index.html",
     "Listes d'EHPAD, de pharmacies, de cliniques, de centres de contrôle technique, de transporteurs, de restaurants et d'hôtels en France, à partir des données publiques officielles. Échantillons gratuits de 20 lignes.", body))
 
 open(f"{OUT}/robots.txt", "w").write(f"User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n")
-urls = [BASE + "/"] + [BASE + "/" + p[0] for p in PAGES] + [BASE + "/guide-liste-ehpad-departement.html"]
-open(f"{OUT}/sitemap.xml", "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"<url><loc>{u}</loc><lastmod>2026-12-03</lastmod></url>\n" for u in urls) + "</urlset>\n")
+urls = [BASE + "/"] + [BASE + "/" + p[0] for p in PAGES] + [BASE + "/" + p for p, t in GUIDES]
+open(f"{OUT}/sitemap.xml", "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"<url><loc>{u}</loc><lastmod>2026-12-06</lastmod></url>\n" for u in urls) + "</urlset>\n")
 import shutil; shutil.copy("style.css", f"{OUT}/style.css")
 open(f"{OUT}/.nojekyll", "w").write("")
 print(os.listdir(OUT), os.listdir(OUT + "/echantillons"))
