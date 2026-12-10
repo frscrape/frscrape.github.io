@@ -80,6 +80,7 @@ def dataset_ld(name, desc, csvname, place, source):
 
 # (fichier, titre) des guides et articles
 GUIDES = [
+    ("liste-entreprises-secteur-chiffre-affaires.html", "Liste d'entreprises par secteur et département, filtrée par chiffre d'affaires"),
     ("trouver-siren-liste-entreprises-excel.html", "Trouver le SIREN d'une liste d'entreprises à partir de leur nom (Excel)"),
     ("alim-confiance-liste-restaurants-hygiene.html", "Alim'confiance : obtenir la liste des restaurants contrôlés et leur note d'hygiène"),
     ("chiffre-affaires-entreprise-gratuit.html", "Connaître le chiffre d'affaires d'une entreprise gratuitement (et de toute une liste)"),
@@ -749,6 +750,73 @@ art5_ld = {"@context": "https://schema.org", "@type": "Article", "headline": art
            "author": {"@type": "Organization", "name": "frscrape", "url": "https://apify.com/frscrape"},
            "mainEntityOfPage": f"{BASE}/{ART5}"}
 open(f"{OUT}/{ART5}", "w", encoding="utf-8").write(layout(ART5, art5_title, art5_desc, body, art5_ld))
+
+
+# ---------- Article : liste par secteur + CA ----------
+ART6 = "liste-entreprises-secteur-chiffre-affaires.html"
+art6_title = "Liste d'entreprises par secteur et département, filtrée par chiffre d'affaires"
+art6_desc = "Comment obtenir la liste des entreprises d'un secteur (code NAF) dans un département ou une ville, avec leur chiffre d'affaires, et ne garder que celles au-dessus d'un seuil. Méthodes gratuites et méthode rapide."
+cmp6 = [
+    ["Export Sirene de l'Annuaire des Entreprises", "Gratuit", "Liste par NAF et zone, sans filtre sur le chiffre d'affaires", "Compter les entreprises d'un secteur"],
+    ["Export + Ratios financiers BCE/INPI", "Gratuit", "Croiser deux fichiers soi-même", "Analystes à l'aise avec un tableur ou du code"],
+    ["Outil frscrape (Apify)", "3 $ pour 1 000 entreprises", "Choisir NAF, zone et seuil de CA, cliquer sur Start", "Fichier de prospects qualifié, étude de marché"],
+]
+ex6 = [
+    ["SAS LAND", "815195466", "LYON", "20 à 49", "2 726 796 (2024)", "41 087"],
+    ["BDM SCY-CHAZELLES", "952208296", "CHAPONNAY", "10 à 19", "923 018 (2025)", "-128 914"],
+    ["L'EPI D'OR DE GAMBETTA", "813225547", "LYON", "3 à 5", "306 618 (2022)", "2 402"],
+]
+body = f"""
+<article>
+<h1>{E(art6_title)}</h1>
+<p class="note">Guide publié le 10 décembre 2026 · frscrape</p>
+<p class="lead">« Toutes les entreprises du bâtiment en Gironde qui font plus d'un million d'euros de chiffre d'affaires » : c'est la liste que cherchent beaucoup de commerciaux, d'agences et de franchiseurs. Les données existent et sont publiques, mais dans deux fichiers différents. Voici comment les obtenir, gratuitement ou en quelques minutes.</p>
+
+<h2>Étape 1 : trouver le code NAF de votre secteur</h2>
+<p>Chaque entreprise a un code d'activité, le <b>code NAF</b> (ou APE), par exemple <code>10.71C</code> pour la boulangerie-pâtisserie ou <code>62.01Z</code> pour la programmation informatique. La liste complète est sur le site de l'Insee : <a href="https://www.insee.fr/fr/information/2406147">nomenclature NAF rév. 2</a>. Une nouvelle nomenclature, <a href="https://www.insee.fr/fr/information/8617910">NAF 2025</a>, arrive progressivement.</p>
+
+<h2>Méthode 1 : l'export Sirene gratuit</h2>
+<p>L'Annuaire des Entreprises propose un <a href="https://annuaire-entreprises.data.gouv.fr/export-sirene">export Sirene</a> gratuit en CSV, par code NAF, commune ou département, tranche d'effectif et date de création. C'est la meilleure solution pour compter les entreprises d'un secteur ou obtenir leurs adresses.</p>
+<p>À notre connaissance, il ne permet pas de filtrer sur le <b>chiffre d'affaires</b> ou le <b>résultat net</b> : impossible donc de ne garder que les entreprises au-dessus d'un seuil.</p>
+
+<h2>Méthode 2 : croiser avec les comptes publiés</h2>
+<p>Les chiffres financiers sont dans un autre jeu de données ouvert, les <a href="https://data.economie.gouv.fr/explore/dataset/ratios_inpi_bce/information/">Ratios financiers BCE/INPI</a>. On peut le télécharger et le croiser avec l'export par numéro SIREN. C'est gratuit, mais il faut un bon tableur (ou du code), et il faut gérer les comptes confidentiels, qui apparaissent avec un chiffre d'affaires à 0. Notre <a href="chiffre-affaires-entreprise-gratuit.html">guide sur le chiffre d'affaires</a> explique ce piège.</p>
+
+<h2>Méthode 3 : tout en une seule recherche</h2>
+<p>L'outil <a href="https://apify.com/frscrape/french-companies-search">French Companies Search</a> de frscrape fait les deux à la fois. Vous choisissez :</p>
+<ul>
+<li>un ou plusieurs codes NAF (rév. 2 ou NAF 2025) ;</li>
+<li>une zone : des codes postaux ou un département ;</li>
+<li>si vous voulez, des tranches d'effectif et un <b>chiffre d'affaires ou résultat net minimum ou maximum</b>.</li>
+</ul>
+<p>Vous obtenez une ligne par entreprise, avec SIREN, SIRET et adresse du siège, code NAF, effectif, date de création, et le dernier chiffre d'affaires et résultat net publiés, avec l'année. Exemple réel, boulangeries du Rhône (novembre 2026) :</p>
+{table(["Entreprise", "SIREN", "Ville", "Effectif", "CA (€)", "Résultat net (€)"], ex6)}
+<p>Avec un filtre financier, les entreprises dont les comptes sont confidentiels sont écartées, pour que vous ne receviez que des chiffres réels. Par défaut, seules les entreprises actives dont le siège est dans la zone sont gardées.</p>
+<p>Le prix est de 3 $ pour 1 000 entreprises. Le plan gratuit d'Apify (5 $ d'usage par mois) suffit pour environ 1 600 entreprises.</p>
+
+<h2>Comparatif</h2>
+{table(["Méthode", "Prix", "Ce que vous obtenez", "Idéal pour"], cmp6)}
+
+<h2>Et le RGPD ?</h2>
+<p>L'outil ne renvoie aucun nom de personne et exclut les entrepreneurs individuels. Les entreprises qui ont refusé que leurs données Sirene servent à la prospection commerciale sont retirées des résultats et jamais facturées. Cela concerne souvent un tiers des entreprises d'une recherche, dont la plupart des grands groupes.</p>
+
+<div class="cta">
+<h2>Essayer avec votre secteur</h2>
+<p>Ouvrez un exemple déjà réglé, puis changez le code NAF, la zone ou le seuil.</p>
+<a class="btn" href="https://apify.com/frscrape/french-companies-search/examples/software-companies-paris-revenue-2m">Éditeurs de logiciels à Paris, plus de 2 M€</a>
+<a class="btn ghost" href="https://apify.com/frscrape/french-companies-search/examples/construction-companies-gironde-10-49-staff">Bâtiment en Gironde, 10 à 49 salariés</a>
+<p class="note">L'interface d'Apify est en anglais, les données restent en français.</p>
+</div>
+
+<h2>Sources</h2>
+<p>Insee, base Sirene, via l'API Recherche d'entreprises (DINUM) ; comptes annuels via les Ratios financiers BCE/INPI, Licence Ouverte 2.0.</p>
+</article>
+"""
+art6_ld = {"@context": "https://schema.org", "@type": "Article", "headline": art6_title, "description": art6_desc,
+           "datePublished": "2026-12-10", "inLanguage": "fr",
+           "author": {"@type": "Organization", "name": "frscrape", "url": "https://apify.com/frscrape"},
+           "mainEntityOfPage": f"{BASE}/{ART6}"}
+open(f"{OUT}/{ART6}", "w", encoding="utf-8").write(layout(ART6, art6_title, art6_desc, body, art6_ld))
 
 # ---------- Index ----------
 others = [
