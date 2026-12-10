@@ -80,6 +80,7 @@ def dataset_ld(name, desc, csvname, place, source):
 
 # (fichier, titre) des guides et articles
 GUIDES = [
+    ("trouver-siren-liste-entreprises-excel.html", "Trouver le SIREN d'une liste d'entreprises à partir de leur nom (Excel)"),
     ("alim-confiance-liste-restaurants-hygiene.html", "Alim'confiance : obtenir la liste des restaurants contrôlés et leur note d'hygiène"),
     ("chiffre-affaires-entreprise-gratuit.html", "Connaître le chiffre d'affaires d'une entreprise gratuitement (et de toute une liste)"),
     ("prix-controle-technique-par-departement.html", "Prix du contrôle technique en 2026, département par département"),
@@ -677,6 +678,77 @@ art4_ld = {"@context": "https://schema.org", "@type": "Article", "headline": art
            "author": {"@type": "Organization", "name": "frscrape", "url": "https://apify.com/frscrape"},
            "mainEntityOfPage": f"{BASE}/{ART4}"}
 open(f"{OUT}/{ART4}", "w", encoding="utf-8").write(layout(ART4, art4_title, art4_desc, body, art4_ld))
+
+
+# ---------- Article : SIREN d'une liste ----------
+ART5 = "trouver-siren-liste-entreprises-excel.html"
+art5_title = "Trouver le SIREN d'une liste d'entreprises à partir de leur nom (Excel)"
+art5_desc = "Vous avez une colonne de noms d'entreprises et il vous faut leur SIREN, SIRET et adresse officielle ? Les méthodes gratuites, leurs limites, et comment compléter des centaines de lignes en quelques minutes."
+cmp5 = [
+    ["Annuaire des Entreprises (recherche)", "Gratuit", "Une entreprise à la fois", "Quelques noms à vérifier"],
+    ["Export Sirene de l'Annuaire des Entreprises", "Gratuit", "Il faut déjà avoir les SIREN ou SIRET", "Mettre à jour une liste déjà numérotée"],
+    ["API Recherche d'entreprises", "Gratuit", "Il faut savoir programmer", "Développeurs"],
+    ["Outil frscrape (Apify)", "3 $ pour 1 000 entreprises trouvées", "Coller la colonne, cliquer sur Start", "Nettoyer un CRM, un fichier de salon, une liste de fournisseurs"],
+]
+ex5 = [
+    ["La Poste ; 75015", "LA POSTE", "sûre"],
+    ["Caisse des dépôts et consignation", "CAISSE DES DEPOTS ET CONSIGNATIONS", "probable"],
+    ["Boulangerie ; 33170", "(une boulangerie du code postal)", "à vérifier"],
+]
+body = f"""
+<article>
+<h1>{E(art5_title)}</h1>
+<p class="note">Guide publié le 10 décembre 2026 · frscrape</p>
+<p class="lead">Un export de CRM, une liste de visiteurs d'un salon, un fichier de fournisseurs : on a souvent une colonne de noms d'entreprises, mais pas leur numéro SIREN. Or c'est ce numéro qui permet de dédoublonner, de vérifier qu'une entreprise existe encore, ou d'ajouter son chiffre d'affaires. Voici comment le retrouver gratuitement, et comment le faire pour des centaines de lignes d'un coup.</p>
+
+<h2>SIREN, SIRET : la différence en une phrase</h2>
+<p>Le <b>SIREN</b> (9 chiffres) identifie l'entreprise. Le <b>SIRET</b> (14 chiffres) identifie un de ses établissements : c'est le SIREN suivi de 5 chiffres. Une entreprise a un seul SIREN, mais autant de SIRET que d'adresses (siège, magasins, agences).</p>
+
+<h2>Méthode 1 : chercher les noms un par un</h2>
+<p>Le site public <a href="https://annuaire-entreprises.data.gouv.fr">annuaire-entreprises.data.gouv.fr</a> trouve une entreprise à partir de son nom, et affiche son SIREN, son siège et ses établissements. C'est gratuit et fiable. Pour 10 noms, c'est la bonne méthode. Pour 500 noms, c'est une journée de copier-coller.</p>
+
+<h2>Méthode 2 : l'export Sirene gratuit, si vous avez déjà les numéros</h2>
+<p>L'Annuaire des Entreprises propose un <a href="https://annuaire-entreprises.data.gouv.fr/export-sirene">export Sirene</a> gratuit en CSV, par activité, par zone ou à partir d'une liste de SIREN ou de SIRET. C'est très pratique pour mettre à jour un fichier déjà numéroté. Mais si votre fichier ne contient que des noms, il faut d'abord trouver les numéros : c'est justement le problème de départ.</p>
+
+<h2>Méthode 3 : l'API, pour ceux qui codent</h2>
+<p>L'État publie l'<a href="https://recherche-entreprises.api.gouv.fr">API Recherche d'entreprises</a>, gratuite et sans clé. Un script peut envoyer chaque nom et récupérer le meilleur résultat. Il faut gérer soi-même la limite d'appels, les noms ambigus (« Boulangerie », « Garage du centre »), les entreprises fermées et les erreurs d'Excel.</p>
+
+<h2>Méthode 4 : coller la colonne, récupérer le fichier complété</h2>
+<p>L'outil <a href="https://apify.com/frscrape/french-companies-enrich">French Companies Enrichment</a> de frscrape fait la méthode 3 à votre place, sans code. Vous collez votre colonne, une entreprise par ligne : un nom (avec le code postal si vous l'avez, après un point-virgule), un SIREN ou un SIRET. Chaque ligne revient, dans le même ordre, avec :</p>
+<ul>
+<li>le nom officiel, le SIREN, le SIRET et l'adresse du siège ;</li>
+<li>le code NAF, la tranche d'effectif, la date de création et l'état (active ou fermée) ;</li>
+<li>le dernier chiffre d'affaires et résultat net publiés, sans supplément ;</li>
+<li>un <b>niveau de fiabilité</b> pour les noms : <i>sûre</i>, <i>probable</i> ou <i>à vérifier</i>, pour savoir quelles lignes relire.</li>
+</ul>
+<p>Exemples de correspondances (indicatifs) :</p>
+{table(["Votre ligne", "Entreprise trouvée", "Fiabilité"], ex5)}
+<p>Le code postal aide beaucoup : l'entreprise retenue doit avoir au moins un établissement à ce code postal. Les erreurs courantes d'Excel (SIRET affiché en « 5,52E+13 », zéro perdu devant un code postal) sont signalées ou corrigées au lieu d'être devinées.</p>
+<p>Le prix est de 3 $ pour 1 000 entreprises trouvées. Les lignes non trouvées ne sont pas facturées, et une entreprise en double n'est facturée qu'une fois. Le plan gratuit d'Apify suffit pour essayer.</p>
+
+<h2>Comparatif</h2>
+{table(["Méthode", "Prix", "Ce qu'il faut", "Idéal pour"], cmp5)}
+
+<h2>Et le RGPD ?</h2>
+<p>L'outil ne renvoie aucun nom de personne (ni gérant ni dirigeant) et exclut les entrepreneurs individuels. Les entreprises qui ont refusé que leurs données Sirene servent à la prospection commerciale sortent en « non trouvée », sans données et sans être facturées.</p>
+
+<div class="cta">
+<h2>Essayer avec votre liste</h2>
+<p>Ouvrez un exemple déjà réglé, puis remplacez la liste par la vôtre.</p>
+<a class="btn" href="https://apify.com/frscrape/french-companies-enrich/examples/find-siren-from-company-name-postal-code">Trouver le SIREN à partir du nom</a>
+<a class="btn ghost" href="https://apify.com/frscrape/french-companies-enrich/examples/clean-crm-export-french-company-names">Nettoyer un export de CRM</a>
+<p class="note">L'interface d'Apify est en anglais, les données restent en français.</p>
+</div>
+
+<h2>Sources</h2>
+<p>Insee, base Sirene, via l'API Recherche d'entreprises (DINUM) ; comptes annuels via les Ratios financiers BCE/INPI.</p>
+</article>
+"""
+art5_ld = {"@context": "https://schema.org", "@type": "Article", "headline": art5_title, "description": art5_desc,
+           "datePublished": "2026-12-10", "inLanguage": "fr",
+           "author": {"@type": "Organization", "name": "frscrape", "url": "https://apify.com/frscrape"},
+           "mainEntityOfPage": f"{BASE}/{ART5}"}
+open(f"{OUT}/{ART5}", "w", encoding="utf-8").write(layout(ART5, art5_title, art5_desc, body, art5_ld))
 
 # ---------- Index ----------
 others = [
