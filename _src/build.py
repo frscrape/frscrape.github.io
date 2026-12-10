@@ -80,6 +80,7 @@ def dataset_ld(name, desc, csvname, place, source):
 
 # (fichier, titre) des guides et articles
 GUIDES = [
+    ("chiffre-affaires-entreprise-gratuit.html", "Connaître le chiffre d'affaires d'une entreprise gratuitement (et de toute une liste)"),
     ("prix-controle-technique-par-departement.html", "Prix du contrôle technique en 2026, département par département"),
     ("guide-liste-ehpad-departement.html", "Comment obtenir la liste des EHPAD d'un département (gratuit et légal)"),
 ]
@@ -533,6 +534,75 @@ ds2 = dataset_ld("Prix du contrôle technique par département (voiture essence,
                  "prix-controle-technique-par-departement.csv", "France", "https://data.economie.gouv.fr/explore/dataset/prix-controle-technique/")
 open(f"{OUT}/{ART2}", "w", encoding="utf-8").write(layout(ART2, art2_title, art2_desc, body, [art2_ld, ds2]))
 
+
+# ---------- Article : chiffre d'affaires d'une entreprise ----------
+ART3 = "chiffre-affaires-entreprise-gratuit.html"
+art3_title = "Connaître le chiffre d'affaires d'une entreprise gratuitement (et de toute une liste)"
+art3_desc = "Comment trouver le chiffre d'affaires et le résultat net d'une entreprise française gratuitement, avec les sources officielles. Pourquoi il manque parfois, et comment l'obtenir pour une liste de centaines d'entreprises."
+cmp3 = [
+    ["Annuaire des Entreprises (data.gouv.fr)", "Gratuit", "Une entreprise à la fois", "Vérifier un client ou un fournisseur"],
+    ["Jeu de données « Ratios financiers BCE/INPI »", "Gratuit", "Fichier national à filtrer soi-même", "Analyse avec du code ou un gros tableur"],
+    ["Outil frscrape (Apify)", "5 $ pour 1 000 entreprises", "Une liste collée, résultat en quelques minutes", "Qualifier un fichier de prospects, étude de marché"],
+]
+body = f"""
+<article>
+<h1>{E(art3_title)}</h1>
+<p class="note">Guide publié le 10 décembre 2026 · frscrape</p>
+<p class="lead">Avant de signer avec un fournisseur, d'accorder un délai de paiement ou de prospecter, on veut souvent savoir combien une entreprise réalise de chiffre d'affaires et si elle gagne de l'argent. En France, ces chiffres viennent des comptes que les sociétés déposent chaque année. Beaucoup sont publics et gratuits : voici où les trouver, pourquoi ils manquent parfois, et comment les obtenir pour toute une liste.</p>
+
+<h2>D'où viennent les chiffres</h2>
+<p>Les sociétés commerciales (SARL, SAS, SA…) déposent leurs comptes annuels au greffe. L'INPI les centralise, et le ministère de l'Économie en tire un jeu de données ouvert, <a href="https://data.economie.gouv.fr/explore/dataset/ratios_inpi_bce/information/">Ratios financiers BCE/INPI</a>, sous Licence Ouverte 2.0. On y trouve, année par année, le chiffre d'affaires, la marge, l'excédent brut d'exploitation (EBE), le résultat net et des ratios comme le taux d'endettement.</p>
+
+<h2>Méthode 1 : une entreprise à la fois, sur l'Annuaire des Entreprises</h2>
+<p>Le site public <a href="https://annuaire-entreprises.data.gouv.fr">annuaire-entreprises.data.gouv.fr</a> permet de chercher une entreprise par son nom ou son SIREN. Sa fiche affiche les données financières quand les comptes sont publiés. C'est gratuit et suffisant pour vérifier un client ou un fournisseur.</p>
+<p>La limite : il faut refaire la recherche pour chaque entreprise. Pour 300 prospects, c'est une après-midi de copier-coller.</p>
+
+<h2>Pourquoi le chiffre d'affaires manque parfois</h2>
+<ul>
+<li><b>Comptes confidentiels.</b> Les petites et moyennes sociétés peuvent demander que leur compte de résultat reste confidentiel. Le chiffre d'affaires et le résultat net ne sont alors pas publiés, même si le bilan l'est.</li>
+<li><b>Pas de comptes déposés.</b> Les entrepreneurs individuels, les micro-entrepreneurs et la plupart des associations ne déposent pas de comptes au greffe.</li>
+<li><b>Retard de dépôt.</b> Les comptes d'une année arrivent en général l'année suivante, parfois plus tard.</li>
+</ul>
+<p>Attention à un piège : dans le fichier brut, un compte confidentiel peut afficher <b>0</b> comme chiffre d'affaires. Ce 0 veut dire « caché », pas « aucune vente ».</p>
+
+<h2>Méthode 2 : télécharger le jeu de données complet</h2>
+<p>Le jeu Ratios financiers BCE/INPI couvre toutes les sociétés qui publient leurs comptes. Vous pouvez le télécharger et le filtrer sur vos numéros SIREN. C'est complet et gratuit, mais le fichier est lourd, il faut connaître les SIREN, et il faut traiter soi-même les comptes confidentiels et les comptes consolidés des groupes.</p>
+
+<h2>Méthode 3 : coller une liste et récupérer tout l'historique</h2>
+<p>L'outil <a href="https://apify.com/frscrape/french-company-financials">French Company Financials</a> de frscrape fait la méthode 2 à votre place. Vous collez une colonne Excel de SIREN, de SIRET ou de noms d'entreprises (avec le code postal si vous voulez), et vous obtenez pour chacune :</p>
+<ul>
+<li>une ligne par année, sur une dizaine d'années quand elles existent ;</li>
+<li>le chiffre d'affaires, la marge, l'EBE, le résultat d'exploitation et le résultat net ;</li>
+<li>14 ratios (marge d'EBE, endettement, délais de paiement…) ;</li>
+<li>une mention claire « non publié » pour les comptes confidentiels, au lieu d'un faux 0.</li>
+</ul>
+<p>Le prix est de 5 $ pour 1 000 entreprises trouvées, quel que soit le nombre d'années. Les entreprises sans comptes publiés ne sont pas facturées, et le plan gratuit d'Apify suffit pour essayer.</p>
+
+<h2>Comparatif</h2>
+{table(["Méthode", "Prix", "Effort", "Idéal pour"], cmp3)}
+
+<h2>Et la vie privée ?</h2>
+<p>Les comptes des sociétés ne sont pas des données personnelles. L'outil frscrape exclut tout de même les entrepreneurs individuels, et les entreprises qui ont refusé que leurs données Sirene servent à la prospection commerciale.</p>
+
+<div class="cta">
+<h2>Essayer avec vos entreprises</h2>
+<p>Ouvrez un exemple déjà réglé, puis remplacez la liste par la vôtre.</p>
+<a class="btn" href="https://apify.com/frscrape/french-company-financials/examples/supplier-revenue-net-income-history">Vérifier l'historique d'un fournisseur</a>
+<a class="btn ghost" href="https://apify.com/frscrape/french-company-financials/examples/sme-revenue-net-income-10-years">10 ans de chiffres pour une liste de PME</a>
+<p class="note">L'interface d'Apify est en anglais, les données restent en français.</p>
+</div>
+
+<h2>Sources</h2>
+<p>Ratios financiers BCE/INPI, ministère de l'Économie (DGE), <a href="https://data.economie.gouv.fr/explore/dataset/ratios_inpi_bce/information/">data.economie.gouv.fr</a>, Licence Ouverte 2.0 ; Insee, base Sirene, via l'API Recherche d'entreprises.</p>
+<p class="note">Ce guide donne des repères généraux, ce n'est pas un conseil juridique ou financier.</p>
+</article>
+"""
+art3_ld = {"@context": "https://schema.org", "@type": "Article", "headline": art3_title, "description": art3_desc,
+           "datePublished": "2026-12-10", "inLanguage": "fr",
+           "author": {"@type": "Organization", "name": "frscrape", "url": "https://apify.com/frscrape"},
+           "mainEntityOfPage": f"{BASE}/{ART3}"}
+open(f"{OUT}/{ART3}", "w", encoding="utf-8").write(layout(ART3, art3_title, art3_desc, body, art3_ld))
+
 # ---------- Index ----------
 others = [
     ("french-companies-search", "Entreprises par activité (code NAF), département et effectif"),
@@ -567,7 +637,7 @@ open(f"{OUT}/index.html", "w", encoding="utf-8").write(layout("index.html",
 
 open(f"{OUT}/robots.txt", "w").write(f"User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n")
 urls = [BASE + "/"] + [BASE + "/" + p[0] for p in PAGES] + [BASE + "/" + p for p, t in GUIDES]
-open(f"{OUT}/sitemap.xml", "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"<url><loc>{u}</loc><lastmod>2026-12-06</lastmod></url>\n" for u in urls) + "</urlset>\n")
+open(f"{OUT}/sitemap.xml", "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"<url><loc>{u}</loc><lastmod>2026-12-10</lastmod></url>\n" for u in urls) + "</urlset>\n")
 import shutil; shutil.copy("style.css", f"{OUT}/style.css")
 open(f"{OUT}/.nojekyll", "w").write("")
 print(os.listdir(OUT), os.listdir(OUT + "/echantillons"))

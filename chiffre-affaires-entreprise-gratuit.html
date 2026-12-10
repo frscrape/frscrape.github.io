@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google-site-verification" content="JQf61wqbmLIE8-93AenebYtv_8hljEU1DEepBqoC81g" />
+<title>Connaître le chiffre d&#x27;affaires d&#x27;une entreprise gratuitement (et de toute une liste)</title>
+<meta name="description" content="Comment trouver le chiffre d&#x27;affaires et le résultat net d&#x27;une entreprise française gratuitement, avec les sources officielles. Pourquoi il manque parfois, et comment l&#x27;obtenir pour une liste de centaines d&#x27;entreprises.">
+<link rel="canonical" href="https://frscrape.github.io/chiffre-affaires-entreprise-gratuit.html">
+<meta property="og:title" content="Connaître le chiffre d&#x27;affaires d&#x27;une entreprise gratuitement (et de toute une liste)">
+<meta property="og:description" content="Comment trouver le chiffre d&#x27;affaires et le résultat net d&#x27;une entreprise française gratuitement, avec les sources officielles. Pourquoi il manque parfois, et comment l&#x27;obtenir pour une liste de centaines d&#x27;entreprises.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://frscrape.github.io/chiffre-affaires-entreprise-gratuit.html">
+<meta property="og:locale" content="fr_FR">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Connaître le chiffre d'affaires d'une entreprise gratuitement (et de toute une liste)", "description": "Comment trouver le chiffre d'affaires et le résultat net d'une entreprise française gratuitement, avec les sources officielles. Pourquoi il manque parfois, et comment l'obtenir pour une liste de centaines d'entreprises.", "datePublished": "2026-12-10", "inLanguage": "fr", "author": {"@type": "Organization", "name": "frscrape", "url": "https://apify.com/frscrape"}, "mainEntityOfPage": "https://frscrape.github.io/chiffre-affaires-entreprise-gratuit.html"}</script>
+</head>
+<body>
+<header><div class="wrap"><a class="brand" href="./">frscrape · listes d'établissements</a><nav><a href="./#listes">Toutes les listes</a></nav></div></header>
+<main class="wrap">
+
+<article>
+<h1>Connaître le chiffre d&#x27;affaires d&#x27;une entreprise gratuitement (et de toute une liste)</h1>
+<p class="note">Guide publié le 10 décembre 2026 · frscrape</p>
+<p class="lead">Avant de signer avec un fournisseur, d'accorder un délai de paiement ou de prospecter, on veut souvent savoir combien une entreprise réalise de chiffre d'affaires et si elle gagne de l'argent. En France, ces chiffres viennent des comptes que les sociétés déposent chaque année. Beaucoup sont publics et gratuits : voici où les trouver, pourquoi ils manquent parfois, et comment les obtenir pour toute une liste.</p>
+
+<h2>D'où viennent les chiffres</h2>
+<p>Les sociétés commerciales (SARL, SAS, SA…) déposent leurs comptes annuels au greffe. L'INPI les centralise, et le ministère de l'Économie en tire un jeu de données ouvert, <a href="https://data.economie.gouv.fr/explore/dataset/ratios_inpi_bce/information/">Ratios financiers BCE/INPI</a>, sous Licence Ouverte 2.0. On y trouve, année par année, le chiffre d'affaires, la marge, l'excédent brut d'exploitation (EBE), le résultat net et des ratios comme le taux d'endettement.</p>
+
+<h2>Méthode 1 : une entreprise à la fois, sur l'Annuaire des Entreprises</h2>
+<p>Le site public <a href="https://annuaire-entreprises.data.gouv.fr">annuaire-entreprises.data.gouv.fr</a> permet de chercher une entreprise par son nom ou son SIREN. Sa fiche affiche les données financières quand les comptes sont publiés. C'est gratuit et suffisant pour vérifier un client ou un fournisseur.</p>
+<p>La limite : il faut refaire la recherche pour chaque entreprise. Pour 300 prospects, c'est une après-midi de copier-coller.</p>
+
+<h2>Pourquoi le chiffre d'affaires manque parfois</h2>
+<ul>
+<li><b>Comptes confidentiels.</b> Les petites et moyennes sociétés peuvent demander que leur compte de résultat reste confidentiel. Le chiffre d'affaires et le résultat net ne sont alors pas publiés, même si le bilan l'est.</li>
+<li><b>Pas de comptes déposés.</b> Les entrepreneurs individuels, les micro-entrepreneurs et la plupart des associations ne déposent pas de comptes au greffe.</li>
+<li><b>Retard de dépôt.</b> Les comptes d'une année arrivent en général l'année suivante, parfois plus tard.</li>
+</ul>
+<p>Attention à un piège : dans le fichier brut, un compte confidentiel peut afficher <b>0</b> comme chiffre d'affaires. Ce 0 veut dire « caché », pas « aucune vente ».</p>
+
+<h2>Méthode 2 : télécharger le jeu de données complet</h2>
+<p>Le jeu Ratios financiers BCE/INPI couvre toutes les sociétés qui publient leurs comptes. Vous pouvez le télécharger et le filtrer sur vos numéros SIREN. C'est complet et gratuit, mais le fichier est lourd, il faut connaître les SIREN, et il faut traiter soi-même les comptes confidentiels et les comptes consolidés des groupes.</p>
+
+<h2>Méthode 3 : coller une liste et récupérer tout l'historique</h2>
+<p>L'outil <a href="https://apify.com/frscrape/french-company-financials">French Company Financials</a> de frscrape fait la méthode 2 à votre place. Vous collez une colonne Excel de SIREN, de SIRET ou de noms d'entreprises (avec le code postal si vous voulez), et vous obtenez pour chacune :</p>
+<ul>
+<li>une ligne par année, sur une dizaine d'années quand elles existent ;</li>
+<li>le chiffre d'affaires, la marge, l'EBE, le résultat d'exploitation et le résultat net ;</li>
+<li>14 ratios (marge d'EBE, endettement, délais de paiement…) ;</li>
+<li>une mention claire « non publié » pour les comptes confidentiels, au lieu d'un faux 0.</li>
+</ul>
+<p>Le prix est de 5 $ pour 1 000 entreprises trouvées, quel que soit le nombre d'années. Les entreprises sans comptes publiés ne sont pas facturées, et le plan gratuit d'Apify suffit pour essayer.</p>
+
+<h2>Comparatif</h2>
+<div class="table-box"><table><thead><tr><th>Méthode</th><th>Prix</th><th>Effort</th><th>Idéal pour</th></tr></thead><tbody>
+<tr><td>Annuaire des Entreprises (data.gouv.fr)</td><td>Gratuit</td><td>Une entreprise à la fois</td><td>Vérifier un client ou un fournisseur</td></tr>
+<tr><td>Jeu de données « Ratios financiers BCE/INPI »</td><td>Gratuit</td><td>Fichier national à filtrer soi-même</td><td>Analyse avec du code ou un gros tableur</td></tr>
+<tr><td>Outil frscrape (Apify)</td><td>5 $ pour 1 000 entreprises</td><td>Une liste collée, résultat en quelques minutes</td><td>Qualifier un fichier de prospects, étude de marché</td></tr>
+</tbody></table></div>
+
+<h2>Et la vie privée ?</h2>
+<p>Les comptes des sociétés ne sont pas des données personnelles. L'outil frscrape exclut tout de même les entrepreneurs individuels, et les entreprises qui ont refusé que leurs données Sirene servent à la prospection commerciale.</p>
+
+<div class="cta">
+<h2>Essayer avec vos entreprises</h2>
+<p>Ouvrez un exemple déjà réglé, puis remplacez la liste par la vôtre.</p>
+<a class="btn" href="https://apify.com/frscrape/french-company-financials/examples/supplier-revenue-net-income-history">Vérifier l'historique d'un fournisseur</a>
+<a class="btn ghost" href="https://apify.com/frscrape/french-company-financials/examples/sme-revenue-net-income-10-years">10 ans de chiffres pour une liste de PME</a>
+<p class="note">L'interface d'Apify est en anglais, les données restent en français.</p>
+</div>
+
+<h2>Sources</h2>
+<p>Ratios financiers BCE/INPI, ministère de l'Économie (DGE), <a href="https://data.economie.gouv.fr/explore/dataset/ratios_inpi_bce/information/">data.economie.gouv.fr</a>, Licence Ouverte 2.0 ; Insee, base Sirene, via l'API Recherche d'entreprises.</p>
+<p class="note">Ce guide donne des repères généraux, ce n'est pas un conseil juridique ou financier.</p>
+</article>
+
+</main>
+<footer><div class="wrap">
+<p>Listes construites uniquement à partir de données publiques ouvertes, publiées sous <a href="https://www.etalab.gouv.fr/licence-ouverte-open-licence/">Licence Ouverte 2.0</a>. Aucune donnée personnelle : les entrepreneurs individuels et les entreprises qui ont refusé la réutilisation commerciale de leurs données Sirene sont exclus.</p>
+<p>Les outils sont hébergés sur Apify, une plateforme d'automatisation : <a href="https://apify.com/frscrape">voir tous les outils frscrape</a>.</p>
+</div></footer>
+</body>
+</html>
