@@ -80,6 +80,7 @@ def dataset_ld(name, desc, csvname, place, source):
 
 # (fichier, titre) des guides et articles
 GUIDES = [
+    ("alim-confiance-liste-restaurants-hygiene.html", "Alim'confiance : obtenir la liste des restaurants contrôlés et leur note d'hygiène"),
     ("chiffre-affaires-entreprise-gratuit.html", "Connaître le chiffre d'affaires d'une entreprise gratuitement (et de toute une liste)"),
     ("prix-controle-technique-par-departement.html", "Prix du contrôle technique en 2026, département par département"),
     ("guide-liste-ehpad-departement.html", "Comment obtenir la liste des EHPAD d'un département (gratuit et légal)"),
@@ -602,6 +603,80 @@ art3_ld = {"@context": "https://schema.org", "@type": "Article", "headline": art
            "author": {"@type": "Organization", "name": "frscrape", "url": "https://apify.com/frscrape"},
            "mainEntityOfPage": f"{BASE}/{ART3}"}
 open(f"{OUT}/{ART3}", "w", encoding="utf-8").write(layout(ART3, art3_title, art3_desc, body, art3_ld))
+
+
+# ---------- Article : Alim'confiance ----------
+ART4 = "alim-confiance-liste-restaurants-hygiene.html"
+art4_title = "Alim'confiance : obtenir la liste des restaurants contrôlés et leur note d'hygiène"
+art4_desc = "Ce que veulent dire les 4 niveaux d'hygiène Alim'confiance, où consulter les résultats gratuitement, et comment obtenir la liste des restaurants, boulangeries ou traiteurs d'un département avec leur note, leur SIRET et leur chiffre d'affaires."
+niv = [
+    ["Très satisfaisant", "Aucune non-conformité, ou seulement des points mineurs"],
+    ["Satisfaisant", "Des non-conformités qui ne justifient pas de mesure de l'administration"],
+    ["À améliorer", "L'exploitant doit corriger, et l'administration peut le mettre en demeure"],
+    ["À corriger de manière urgente", "Non-conformités graves, qui peuvent mener à une fermeture"],
+]
+cmp4 = [
+    ["Site ou appli Alim'confiance", "Gratuit", "Un établissement à la fois, sur une carte", "Choisir où manger"],
+    ["Fichier Alim'confiance sur data.gouv.fr", "Gratuit", "Fichier national à filtrer, sans SIRET fiable ni données d'entreprise", "Analyse avec un tableur ou du code"],
+    ["Outil frscrape (Apify)", "3 $ pour 1 000 établissements", "Filtré par département, activité et note, avec l'entreprise", "Prospection, étude de marché, carte"],
+]
+body = f"""
+<article>
+<h1>{E(art4_title)}</h1>
+<p class="note">Guide publié le 10 décembre 2026 · frscrape</p>
+<p class="lead">Depuis 2017, les résultats des contrôles d'hygiène des restaurants, boulangeries, boucheries, cantines et traiteurs sont publics : c'est le dispositif <b>Alim'confiance</b> du ministère de l'Agriculture. Fournisseurs, sociétés de nettoyage, formateurs en hygiène ou bureaux d'études s'en servent pour cibler les établissements. Voici comment lire ces notes et comment obtenir la liste d'une zone.</p>
+
+<h2>Les 4 niveaux d'hygiène</h2>
+<p>Après chaque inspection, l'établissement reçoit l'un de ces quatre niveaux, affiché pendant un an :</p>
+{table(["Niveau", "Ce que ça veut dire"], niv)}
+<p class="note">Résumé simplifié. Les définitions officielles sont sur le site Alim'confiance.</p>
+
+<h2>Ce que contient la liste</h2>
+<p>La liste officielle regroupe les établissements contrôlés au cours des <b>12 derniers mois</b>, soit environ 69 000 établissements, dont environ 33 000 restaurants. Elle est mise à jour chaque jour. Pour chacun : le nom, l'adresse, l'activité, la date du contrôle et le niveau d'hygiène. Un établissement qui n'a pas été contrôlé depuis un an n'y figure pas : son absence ne veut rien dire sur son hygiène.</p>
+
+<h2>Méthode 1 : consulter un établissement</h2>
+<p>Le site <a href="https://alim-confiance.gouv.fr">alim-confiance.gouv.fr</a> affiche les résultats sur une carte. C'est parfait pour vérifier un restaurant avant d'y aller, mais il n'est pas fait pour sortir une liste de 500 établissements.</p>
+
+<h2>Méthode 2 : télécharger le fichier ouvert</h2>
+<p>Le ministère publie le fichier complet sur data.gouv.fr sous Licence Ouverte. Il suffit de le filtrer sur votre département et votre activité. Ce fichier ne dit en revanche rien de l'entreprise qui exploite l'établissement : ni son effectif, ni son chiffre d'affaires.</p>
+
+<h2>Méthode 3 : une liste prête, avec l'entreprise derrière chaque établissement</h2>
+<p>L'outil <a href="https://apify.com/frscrape/french-restaurants">French Restaurants List</a> de frscrape télécharge la liste du jour, garde les départements, les activités et les niveaux d'hygiène que vous choisissez, puis retrouve l'entreprise de chaque établissement dans la base Sirene. Pour chaque ligne :</p>
+<ul>
+<li>le nom, l'adresse, les coordonnées GPS, la date du contrôle et le niveau d'hygiène ;</li>
+<li>le SIREN, le SIRET, la forme juridique, le code NAF et l'effectif ;</li>
+<li>le chiffre d'affaires et le résultat net de l'entreprise, quand ses comptes sont publiés.</li>
+</ul>
+<p>Le prix est de 3 $ pour 1 000 établissements, et le plan gratuit d'Apify suffit pour essayer. Échantillons gratuits : <a href="restaurants-paris-hygiene.html">20 restaurants de Paris</a> et <a href="boulangeries-lyon-hygiene.html">20 boulangeries de Lyon</a>.</p>
+
+<h2>Comparatif</h2>
+{table(["Méthode", "Prix", "Effort", "Idéal pour"], cmp4)}
+
+<h2>Prospecter avec ces données : les règles</h2>
+<ul>
+<li><b>Établissements, pas personnes.</b> L'outil exclut les entrepreneurs individuels, dont les données sont personnelles, et les entreprises qui ont refusé la prospection commerciale dans Sirene.</li>
+<li><b>Restez juste.</b> Une note « à améliorer » date d'un contrôle passé : l'établissement a pu corriger depuis. Ne vous en servez pas pour dénigrer qui que ce soit.</li>
+<li><b>Citez la source</b> si vous republiez : « Source : Alim'confiance, ministère de l'Agriculture ; Insee, base Sirene ».</li>
+</ul>
+<p class="note">Ce guide donne des repères généraux, ce n'est pas un conseil juridique.</p>
+
+<div class="cta">
+<h2>Essayer avec votre zone</h2>
+<a class="btn" href="https://apify.com/frscrape/french-restaurants/examples/restaurants-in-paris-with-a-very-good-hygiene-rating">Restaurants de Paris très bien notés</a>
+<a class="btn ghost" href="https://apify.com/frscrape/french-restaurants/examples/bakeries-in-lyon-and-the-rhone-with-their-hygiene-rating">Boulangeries de Lyon</a>
+<a class="btn ghost" href="https://apify.com/frscrape/french-restaurants/examples/butchers-and-caterers-in-gironde-with-their-hygiene-rating">Boucheries et traiteurs de Gironde</a>
+<p class="note">L'interface d'Apify est en anglais, les données restent en français.</p>
+</div>
+
+<h2>Sources</h2>
+<p>Alim'confiance, ministère de l'Agriculture (DGAL), via data.gouv.fr, Licence Ouverte ; Insee, base Sirene ; Ratios financiers BCE/INPI.</p>
+</article>
+"""
+art4_ld = {"@context": "https://schema.org", "@type": "Article", "headline": art4_title, "description": art4_desc,
+           "datePublished": "2026-12-10", "inLanguage": "fr",
+           "author": {"@type": "Organization", "name": "frscrape", "url": "https://apify.com/frscrape"},
+           "mainEntityOfPage": f"{BASE}/{ART4}"}
+open(f"{OUT}/{ART4}", "w", encoding="utf-8").write(layout(ART4, art4_title, art4_desc, body, art4_ld))
 
 # ---------- Index ----------
 others = [
