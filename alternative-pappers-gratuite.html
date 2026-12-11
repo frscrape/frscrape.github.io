@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google-site-verification" content="JQf61wqbmLIE8-93AenebYtv_8hljEU1DEepBqoC81g" />
+<title>Alternative gratuite à Pappers : les sources officielles des données d&#x27;entreprises</title>
+<meta name="description" content="SIREN, adresse, dirigeants, chiffre d&#x27;affaires, annonces légales : où trouver gratuitement les données publiques des entreprises françaises, une par une ou pour toute une liste.">
+<link rel="canonical" href="https://frscrape.github.io/alternative-pappers-gratuite.html">
+<meta property="og:title" content="Alternative gratuite à Pappers : les sources officielles des données d&#x27;entreprises">
+<meta property="og:description" content="SIREN, adresse, dirigeants, chiffre d&#x27;affaires, annonces légales : où trouver gratuitement les données publiques des entreprises françaises, une par une ou pour toute une liste.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://frscrape.github.io/alternative-pappers-gratuite.html">
+<meta property="og:locale" content="fr_FR">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Alternative gratuite à Pappers : les sources officielles des données d'entreprises", "description": "SIREN, adresse, dirigeants, chiffre d'affaires, annonces légales : où trouver gratuitement les données publiques des entreprises françaises, une par une ou pour toute une liste.", "datePublished": "2026-12-11", "inLanguage": "fr", "author": {"@type": "Organization", "name": "frscrape", "url": "https://apify.com/frscrape"}, "mainEntityOfPage": "https://frscrape.github.io/alternative-pappers-gratuite.html"}</script>
+</head>
+<body>
+<header><div class="wrap"><a class="brand" href="./">frscrape · listes d'établissements</a><nav><a href="./#listes">Toutes les listes</a></nav></div></header>
+<main class="wrap">
+
+<article>
+<h1>Alternative gratuite à Pappers : les sources officielles des données d&#x27;entreprises</h1>
+<p class="note">Guide publié le 11 décembre 2026 · frscrape</p>
+<p class="lead">Pappers est un site très utilisé pour consulter les informations sur les entreprises françaises. Ces informations viennent de registres publics, et la plupart sont accessibles gratuitement à la source. Voici où les trouver, et comment les obtenir pour toute une liste d'entreprises d'un coup.</p>
+
+<h2>Les sources officielles gratuites</h2>
+<p>Pour consulter une entreprise à la fois, les sites de l'État suffisent souvent :</p>
+<div class="table-box"><table><thead><tr><th>Source</th><th>Ce que vous y trouvez</th><th>Prix</th><th>Idéal pour</th></tr></thead><tbody>
+<tr><td>Annuaire des Entreprises (data.gouv.fr)</td><td>Fiche d&#x27;une entreprise : SIREN, SIRET, adresse, activité, effectif, dirigeants, chiffres clés</td><td>Gratuit</td><td>Chercher une entreprise</td></tr>
+<tr><td>Export Sirene de l&#x27;Annuaire</td><td>Liste CSV par code NAF, commune ou département, effectif, date de création</td><td>Gratuit</td><td>Compter ou lister un secteur</td></tr>
+<tr><td>data.inpi.fr</td><td>Registre national des entreprises, actes et comptes annuels déposés</td><td>Gratuit</td><td>Lire les statuts ou un bilan</td></tr>
+<tr><td>BODACC</td><td>Annonces légales : créations, ventes, procédures collectives, radiations</td><td>Gratuit</td><td>Surveiller une entreprise</td></tr>
+<tr><td>Ratios financiers BCE/INPI</td><td>Chiffre d&#x27;affaires, résultat, ratios, sur plusieurs années (fichier ouvert)</td><td>Gratuit</td><td>Analyse financière en masse</td></tr>
+</tbody></table></div>
+<p>Liens : <a href="https://annuaire-entreprises.data.gouv.fr">Annuaire des Entreprises</a>, <a href="https://annuaire-entreprises.data.gouv.fr/export-sirene">export Sirene</a>, <a href="https://data.inpi.fr">data.inpi.fr</a>, <a href="https://www.bodacc.fr">BODACC</a>, <a href="https://data.economie.gouv.fr/explore/dataset/ratios_inpi_bce/information/">Ratios financiers BCE/INPI</a>.</p>
+
+<h2>Le vrai problème : les listes</h2>
+<p>Ces sites sont faits pour regarder une entreprise à la fois. Dès qu'il faut traiter <b>des centaines d'entreprises</b> (un fichier de prospects, un export de CRM, une étude de marché), il faut soit copier-coller fiche par fiche, soit télécharger de gros fichiers et les croiser soi-même dans un tableur.</p>
+
+<h2>Notre alternative pour les listes</h2>
+<p>frscrape propose trois outils en ligne, sans abonnement, qui interrogent ces sources officielles pour vous et rendent un fichier Excel, CSV ou JSON :</p>
+<table><thead><tr><th>Besoin</th><th>Outil</th><th>Prix</th></tr></thead><tbody><tr><td>Lister les entreprises d&#x27;un secteur et d&#x27;une zone, avec un seuil de chiffre d&#x27;affaires</td><td><a href="https://apify.com/frscrape/french-companies-search">French Companies Search</a></td><td>3 $ / 1 000</td></tr><tr><td>Compléter une liste de noms ou de SIREN (Excel, CRM)</td><td><a href="https://apify.com/frscrape/french-companies-enrich">French Companies Enrichment</a></td><td>3 $ / 1 000</td></tr><tr><td>Récupérer 10 ans de chiffre d&#x27;affaires, résultat et ratios</td><td><a href="https://apify.com/frscrape/french-company-financials">French Company Financials</a></td><td>5 $ / 1 000</td></tr></tbody></table>
+<p>Vous payez seulement les entreprises renvoyées. Le plan gratuit d'Apify (5 $ d'usage par mois) suffit pour environ 1 600 entreprises. L'outil de recherche a aussi un <b>mode comptage gratuit</b> : il vous dit combien d'entreprises correspondent avant de lancer la vraie recherche. Les trois outils peuvent être appelés par API, depuis Make, Zapier ou n8n, ou par un agent IA.</p>
+
+<h2>Ce que nos outils ne font pas</h2>
+<p>Pour respecter le RGPD, ils ne renvoient <b>aucun nom de dirigeant</b> et excluent les entrepreneurs individuels. Les entreprises qui ont refusé la prospection commerciale sont retirées et jamais facturées. Si vous avez besoin des dirigeants d'une entreprise précise, consultez sa fiche sur l'Annuaire des Entreprises ou sur data.inpi.fr.</p>
+
+<div class="cta">
+<h2>Essayer avec un exemple</h2>
+<p>Ouvrez un exemple déjà réglé, puis changez les critères.</p>
+<a class="btn" href="https://apify.com/frscrape/french-companies-search/examples/software-companies-paris-revenue-2m">Éditeurs de logiciels à Paris, plus de 2 M€</a>
+<a class="btn ghost" href="https://apify.com/frscrape/french-companies-enrich/examples/find-siren-from-company-name-postal-code">Trouver le SIREN à partir d'un nom</a>
+<p class="note">L'interface d'Apify est en anglais, les données restent en français.</p>
+</div>
+
+<p class="note">Pappers est une marque de son propriétaire. frscrape est indépendant et n'est pas lié à Pappers.</p>
+
+<h2>Sources</h2>
+<p>Insee, base Sirene, via l'API Recherche d'entreprises (DINUM) ; Ratios financiers BCE/INPI ; Licence Ouverte 2.0.</p>
+</article>
+
+</main>
+<footer><div class="wrap">
+<p>Listes construites uniquement à partir de données publiques ouvertes, publiées sous <a href="https://www.etalab.gouv.fr/licence-ouverte-open-licence/">Licence Ouverte 2.0</a>. Aucune donnée personnelle : les entrepreneurs individuels et les entreprises qui ont refusé la réutilisation commerciale de leurs données Sirene sont exclus.</p>
+<p>Les outils sont hébergés sur Apify, une plateforme d'automatisation : <a href="https://apify.com/frscrape">voir tous les outils frscrape</a>.</p>
+</div></footer>
+</body>
+</html>

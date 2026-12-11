@@ -80,6 +80,7 @@ def dataset_ld(name, desc, csvname, place, source):
 
 # (fichier, titre) des guides et articles
 GUIDES = [
+    ("alternative-pappers-gratuite.html", "Alternative gratuite à Pappers : les sources officielles des données d'entreprises"),
     ("liste-entreprises-secteur-chiffre-affaires.html", "Liste d'entreprises par secteur et département, filtrée par chiffre d'affaires"),
     ("trouver-siren-liste-entreprises-excel.html", "Trouver le SIREN d'une liste d'entreprises à partir de leur nom (Excel)"),
     ("alim-confiance-liste-restaurants-hygiene.html", "Alim'confiance : obtenir la liste des restaurants contrôlés et leur note d'hygiène"),
@@ -817,6 +818,64 @@ art6_ld = {"@context": "https://schema.org", "@type": "Article", "headline": art
            "author": {"@type": "Organization", "name": "frscrape", "url": "https://apify.com/frscrape"},
            "mainEntityOfPage": f"{BASE}/{ART6}"}
 open(f"{OUT}/{ART6}", "w", encoding="utf-8").write(layout(ART6, art6_title, art6_desc, body, art6_ld))
+
+ART7 = "alternative-pappers-gratuite.html"
+art7_title = "Alternative gratuite à Pappers : les sources officielles des données d'entreprises"
+art7_desc = "SIREN, adresse, dirigeants, chiffre d'affaires, annonces légales : où trouver gratuitement les données publiques des entreprises françaises, une par une ou pour toute une liste."
+src7 = [
+    ["Annuaire des Entreprises (data.gouv.fr)", "Fiche d'une entreprise : SIREN, SIRET, adresse, activité, effectif, dirigeants, chiffres clés", "Gratuit", "Chercher une entreprise"],
+    ["Export Sirene de l'Annuaire", "Liste CSV par code NAF, commune ou département, effectif, date de création", "Gratuit", "Compter ou lister un secteur"],
+    ["data.inpi.fr", "Registre national des entreprises, actes et comptes annuels déposés", "Gratuit", "Lire les statuts ou un bilan"],
+    ["BODACC", "Annonces légales : créations, ventes, procédures collectives, radiations", "Gratuit", "Surveiller une entreprise"],
+    ["Ratios financiers BCE/INPI", "Chiffre d'affaires, résultat, ratios, sur plusieurs années (fichier ouvert)", "Gratuit", "Analyse financière en masse"],
+]
+cmp7 = [
+    ["Lister les entreprises d'un secteur et d'une zone, avec un seuil de chiffre d'affaires", "French Companies Search", "https://apify.com/frscrape/french-companies-search", "3 $ / 1 000"],
+    ["Compléter une liste de noms ou de SIREN (Excel, CRM)", "French Companies Enrichment", "https://apify.com/frscrape/french-companies-enrich", "3 $ / 1 000"],
+    ["Récupérer 10 ans de chiffre d'affaires, résultat et ratios", "French Company Financials", "https://apify.com/frscrape/french-company-financials", "5 $ / 1 000"],
+]
+rows7 = "".join(f'<tr><td>{E(a)}</td><td><a href="{u}">{E(b)}</a></td><td>{E(c)}</td></tr>' for a, b, u, c in cmp7)
+body = f"""
+<article>
+<h1>{E(art7_title)}</h1>
+<p class="note">Guide publié le 11 décembre 2026 · frscrape</p>
+<p class="lead">Pappers est un site très utilisé pour consulter les informations sur les entreprises françaises. Ces informations viennent de registres publics, et la plupart sont accessibles gratuitement à la source. Voici où les trouver, et comment les obtenir pour toute une liste d'entreprises d'un coup.</p>
+
+<h2>Les sources officielles gratuites</h2>
+<p>Pour consulter une entreprise à la fois, les sites de l'État suffisent souvent :</p>
+{table(["Source", "Ce que vous y trouvez", "Prix", "Idéal pour"], src7)}
+<p>Liens : <a href="https://annuaire-entreprises.data.gouv.fr">Annuaire des Entreprises</a>, <a href="https://annuaire-entreprises.data.gouv.fr/export-sirene">export Sirene</a>, <a href="https://data.inpi.fr">data.inpi.fr</a>, <a href="https://www.bodacc.fr">BODACC</a>, <a href="https://data.economie.gouv.fr/explore/dataset/ratios_inpi_bce/information/">Ratios financiers BCE/INPI</a>.</p>
+
+<h2>Le vrai problème : les listes</h2>
+<p>Ces sites sont faits pour regarder une entreprise à la fois. Dès qu'il faut traiter <b>des centaines d'entreprises</b> (un fichier de prospects, un export de CRM, une étude de marché), il faut soit copier-coller fiche par fiche, soit télécharger de gros fichiers et les croiser soi-même dans un tableur.</p>
+
+<h2>Notre alternative pour les listes</h2>
+<p>frscrape propose trois outils en ligne, sans abonnement, qui interrogent ces sources officielles pour vous et rendent un fichier Excel, CSV ou JSON :</p>
+<table><thead><tr><th>Besoin</th><th>Outil</th><th>Prix</th></tr></thead><tbody>{rows7}</tbody></table>
+<p>Vous payez seulement les entreprises renvoyées. Le plan gratuit d'Apify (5 $ d'usage par mois) suffit pour environ 1 600 entreprises. L'outil de recherche a aussi un <b>mode comptage gratuit</b> : il vous dit combien d'entreprises correspondent avant de lancer la vraie recherche. Les trois outils peuvent être appelés par API, depuis Make, Zapier ou n8n, ou par un agent IA.</p>
+
+<h2>Ce que nos outils ne font pas</h2>
+<p>Pour respecter le RGPD, ils ne renvoient <b>aucun nom de dirigeant</b> et excluent les entrepreneurs individuels. Les entreprises qui ont refusé la prospection commerciale sont retirées et jamais facturées. Si vous avez besoin des dirigeants d'une entreprise précise, consultez sa fiche sur l'Annuaire des Entreprises ou sur data.inpi.fr.</p>
+
+<div class="cta">
+<h2>Essayer avec un exemple</h2>
+<p>Ouvrez un exemple déjà réglé, puis changez les critères.</p>
+<a class="btn" href="https://apify.com/frscrape/french-companies-search/examples/software-companies-paris-revenue-2m">Éditeurs de logiciels à Paris, plus de 2 M€</a>
+<a class="btn ghost" href="https://apify.com/frscrape/french-companies-enrich/examples/find-siren-from-company-name-postal-code">Trouver le SIREN à partir d'un nom</a>
+<p class="note">L'interface d'Apify est en anglais, les données restent en français.</p>
+</div>
+
+<p class="note">Pappers est une marque de son propriétaire. frscrape est indépendant et n'est pas lié à Pappers.</p>
+
+<h2>Sources</h2>
+<p>Insee, base Sirene, via l'API Recherche d'entreprises (DINUM) ; Ratios financiers BCE/INPI ; Licence Ouverte 2.0.</p>
+</article>
+"""
+art7_ld = {"@context": "https://schema.org", "@type": "Article", "headline": art7_title, "description": art7_desc,
+           "datePublished": "2026-12-11", "inLanguage": "fr",
+           "author": {"@type": "Organization", "name": "frscrape", "url": "https://apify.com/frscrape"},
+           "mainEntityOfPage": f"{BASE}/{ART7}"}
+open(f"{OUT}/{ART7}", "w", encoding="utf-8").write(layout(ART7, art7_title, art7_desc, body, art7_ld))
 
 # ---------- Index ----------
 others = [
