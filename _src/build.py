@@ -92,6 +92,24 @@ GUIDES = [
 def related(path):
     return "".join(f'<li><a href="{p}">{E(t)}</a> : {E(d)}</li>' for p, t, d, g in PAGES if p != path) + "".join(f'<li><a href="{p}">Guide : {E(t)}</a></li>' for p, t in GUIDES if p != path)
 
+# Liens vers les annonces « liste sur mesure » (ComeUp, Fiverr).
+# Laisser vide tant que les annonces ne sont pas publiées : le bloc n'apparaît pas.
+OFFRES_SUR_MESURE = [
+    # ("Commander sur ComeUp", "https://comeup.com/fr/service/..."),
+    # ("Order on Fiverr", "https://www.fiverr.com/frscrape/..."),
+]
+
+def commander_html():
+    if not OFFRES_SUR_MESURE:
+        return ""
+    btns = "".join(f'<a class="btn ghost" href="{E(u)}" rel="nofollow">{E(l)}</a>' for l, u in OFFRES_SUR_MESURE)
+    return f"""<div class="cta">
+<h2>Pas le temps ? Commandez la liste toute faite</h2>
+<p>Dites-nous ce que vous cherchez (secteur, zone, taille d'entreprise) et nous vous livrons le fichier Excel prêt à l'emploi, à partir de 15 € pour 250 lignes, en 48 h. Même règles que ci-dessus : sources officielles, aucune donnée personnelle, entreprises opposées à la prospection exclues.</p>
+{btns}
+</div>
+"""
+
 def page(path, title, desc, h1, lead, facts, tbl_html, csvname, sample_note, actor_url, task_url, task_label,
          price_line, full_fields, faq, sources_html, jsonld):
     facts_html = "".join(f'<div class="fact"><b>{E(a)}</b><span>{E(b)}</span></div>' for a, b in facts)
@@ -112,7 +130,7 @@ def page(path, title, desc, h1, lead, facts, tbl_html, csvname, sample_note, act
 <a class="btn ghost" href="{actor_url}">Choisir une autre zone</a>
 <p class="note">L'interface d'Apify est en anglais, les données restent en français. Un compte gratuit suffit pour essayer.</p>
 </div>
-<h2>Ce que contient la liste complète</h2>
+{commander_html()}<h2>Ce que contient la liste complète</h2>
 <ul>{fields_html}</ul>
 <h2>Comment ça marche</h2>
 <ol>
