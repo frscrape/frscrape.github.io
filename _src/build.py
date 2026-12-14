@@ -95,6 +95,7 @@ def related(path):
 # Liens vers les annonces « liste sur mesure » (ComeUp, Fiverr).
 # Laisser vide tant que les annonces ne sont pas publiées : le bloc n'apparaît pas.
 OFFRES_SUR_MESURE = [
+    ("Demander un devis sur Malt", "https://www.malt.fr/profile/thomasfages"),
     # ("Commander sur ComeUp", "https://comeup.com/fr/service/..."),
     # ("Order on Fiverr", "https://www.fiverr.com/frscrape/..."),
 ]
