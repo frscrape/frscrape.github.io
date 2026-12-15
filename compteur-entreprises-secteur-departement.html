@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google-site-verification" content="JQf61wqbmLIE8-93AenebYtv_8hljEU1DEepBqoC81g" />
+<title>Combien d&#x27;entreprises dans mon secteur ? Compteur gratuit par activité et département</title>
+<meta name="description" content="Comptez gratuitement les entreprises actives d&#x27;une activité (code NAF) dans un département, par tranche d&#x27;effectif, à partir de la base officielle Sirene.">
+<link rel="canonical" href="https://frscrape.github.io/compteur-entreprises-secteur-departement.html">
+<meta property="og:title" content="Combien d&#x27;entreprises dans mon secteur ? Compteur gratuit par activité et département">
+<meta property="og:description" content="Comptez gratuitement les entreprises actives d&#x27;une activité (code NAF) dans un département, par tranche d&#x27;effectif, à partir de la base officielle Sirene.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://frscrape.github.io/compteur-entreprises-secteur-departement.html">
+<meta property="og:locale" content="fr_FR">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Compteur d'entreprises par secteur et département", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "inLanguage": "fr", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "url": "https://frscrape.github.io/compteur-entreprises-secteur-departement.html"}</script>
+</head>
+<body>
+<header><div class="wrap"><a class="brand" href="./">frscrape · listes d'établissements</a><nav><a href="./#listes">Toutes les listes</a></nav></div></header>
+<main class="wrap">
+
+<h1>Combien d'entreprises dans mon secteur ?</h1>
+<p class="lead">Choisissez une activité et un département : ce compteur gratuit interroge en direct la base officielle Sirene (via l'API Recherche d'entreprises de l'État) et vous donne le nombre d'entreprises actives. Pratique pour dimensionner une campagne de prospection, une étude de marché ou un fichier avant de le commander.</p>
+<form id="cpt" class="cta" onsubmit="return false">
+<p><label>Activité<br><select id="naf"><option value="10.71C">Boulangerie et boulangerie-pâtisserie (10.71C)</option><option value="56.10A">Restauration traditionnelle (56.10A)</option><option value="56.10C">Restauration rapide (56.10C)</option><option value="55.10Z">Hôtels (55.10Z)</option><option value="47.73Z">Pharmacies (47.73Z)</option><option value="86.23Z">Cabinets dentaires (sociétés) (86.23Z)</option><option value="87.10A">EHPAD et hébergement médicalisé pour personnes âgées (87.10A)</option><option value="49.41A">Transports routiers de fret interurbains (49.41A)</option><option value="49.41B">Transports routiers de fret de proximité (49.41B)</option><option value="52.29A">Messagerie, fret express (52.29A)</option><option value="45.20A">Garages : entretien et réparation automobile (45.20A)</option><option value="71.20A">Contrôle technique automobile (71.20A)</option><option value="41.20A">Construction de maisons individuelles (41.20A)</option><option value="43.21A">Électricité (travaux d&#x27;installation) (43.21A)</option><option value="43.22A">Plomberie, eau, gaz (43.22A)</option><option value="43.32A">Menuiserie bois et PVC (43.32A)</option><option value="68.31Z">Agences immobilières (68.31Z)</option><option value="69.20Z">Experts-comptables (69.20Z)</option><option value="69.10Z">Activités juridiques (avocats, notaires…) (69.10Z)</option><option value="62.01Z">Programmation informatique (62.01Z)</option><option value="62.02A">Conseil en systèmes et logiciels informatiques (62.02A)</option><option value="70.22Z">Conseil pour les affaires et la gestion (70.22Z)</option><option value="73.11Z">Agences de publicité (73.11Z)</option><option value="47.11B">Commerce d&#x27;alimentation générale (47.11B)</option><option value="96.02A">Coiffure (96.02A)</option><option value="93.13Z">Salles de sport (93.13Z)</option><option value="85.59A">Formation continue d&#x27;adultes (85.59A)</option><option value="25.62B">Mécanique industrielle (25.62B)</option><option value="46.90Z">Commerce de gros non spécialisé (46.90Z)</option><option value="autre">Autre code NAF…</option></select></label></p>
+<p id="autre-box" hidden><label>Code NAF (ex. 43.99C)<br><input id="naf-libre" placeholder="43.99C" maxlength="6"></label></p>
+<p><label>Département<br><select id="dep"><option value="">Toute la France</option><option value="01">01</option><option value="02">02</option><option value="03">03</option><option value="04">04</option><option value="05">05</option><option value="06">06</option><option value="07">07</option><option value="08">08</option><option value="09">09</option><option value="10">10</option><option value="11">11</option><option value="12">12</option><option value="13">13</option><option value="14">14</option><option value="15">15</option><option value="16">16</option><option value="17">17</option><option value="18">18</option><option value="19">19</option><option value="21">21</option><option value="22">22</option><option value="23">23</option><option value="24">24</option><option value="25">25</option><option value="26">26</option><option value="27">27</option><option value="28">28</option><option value="29">29</option><option value="30">30</option><option value="31">31</option><option value="32">32</option><option value="33">33</option><option value="34">34</option><option value="35">35</option><option value="36">36</option><option value="37">37</option><option value="38">38</option><option value="39">39</option><option value="40">40</option><option value="41">41</option><option value="42">42</option><option value="43">43</option><option value="44">44</option><option value="45">45</option><option value="46">46</option><option value="47">47</option><option value="48">48</option><option value="49">49</option><option value="50">50</option><option value="51">51</option><option value="52">52</option><option value="53">53</option><option value="54">54</option><option value="55">55</option><option value="56">56</option><option value="57">57</option><option value="58">58</option><option value="59">59</option><option value="60">60</option><option value="61">61</option><option value="62">62</option><option value="63">63</option><option value="64">64</option><option value="65">65</option><option value="66">66</option><option value="67">67</option><option value="68">68</option><option value="69" selected>69</option><option value="70">70</option><option value="71">71</option><option value="72">72</option><option value="73">73</option><option value="74">74</option><option value="75">75</option><option value="76">76</option><option value="77">77</option><option value="78">78</option><option value="79">79</option><option value="80">80</option><option value="81">81</option><option value="82">82</option><option value="83">83</option><option value="84">84</option><option value="85">85</option><option value="86">86</option><option value="87">87</option><option value="88">88</option><option value="89">89</option><option value="90">90</option><option value="91">91</option><option value="92">92</option><option value="93">93</option><option value="94">94</option><option value="95">95</option><option value="2A">2A</option><option value="2B">2B</option><option value="971">971</option><option value="972">972</option><option value="973">973</option><option value="974">974</option><option value="976">976</option></select></label></p>
+<p><label>Taille<br><select id="eff">
+<option value="">Toutes tailles</option>
+<option value="01,02,03">1 à 9 salariés</option>
+<option value="11,12">10 à 49 salariés</option>
+<option value="21,22,31">50 à 249 salariés</option>
+<option value="32,41,42,51,52,53">250 salariés et plus</option>
+</select></label></p>
+<button class="btn" id="go" type="button">Compter</button>
+<p id="res" aria-live="polite"></p>
+</form>
+<div class="cta">
+<h2>Pas le temps ? Commandez la liste toute faite</h2>
+<p>Dites-nous ce que vous cherchez (secteur, zone, taille d'entreprise) et nous vous livrons le fichier Excel prêt à l'emploi, à partir de 15 € pour 250 lignes, en 48 h. Même règles que ci-dessus : sources officielles, aucune donnée personnelle, entreprises opposées à la prospection exclues.</p>
+<a class="btn ghost" href="https://www.malt.fr/profile/thomasfages" rel="nofollow">Demander un devis sur Malt</a>
+</div>
+
+<h2>Ce que compte l'outil</h2>
+<ul>
+<li>Les <b>entreprises actives</b> (unités légales) dont l'activité principale correspond au code NAF choisi.</li>
+<li>Avec un département : les entreprises qui ont <b>au moins un établissement</b> dans ce département.</li>
+<li>La taille correspond à la <b>tranche d'effectif salarié</b> déclarée dans Sirene. Beaucoup de petites entreprises n'ont pas de tranche renseignée : elles disparaissent dès que vous filtrez par taille.</li>
+<li>Le chiffre comprend les <b>entrepreneurs individuels</b> et les entreprises opposées à la prospection. Dans nos listes, ils sont retirés : comptez souvent 20 à 50 % de lignes en moins selon le secteur.</li>
+</ul>
+<h2>Et ensuite ?</h2>
+<p>Pour obtenir la liste elle-même (nom, SIRET, adresse, effectif, chiffre d'affaires quand il est publié), deux possibilités :</p>
+<ul>
+<li>la générer vous-même avec <a href="https://apify.com/frscrape/french-companies-search">French Companies Search</a> (le mode « Count only » est gratuit, la liste coûte 3 $ pour 1 000 entreprises) ;</li>
+<li>ou nous la commander toute faite avec les boutons ci-dessus.</li>
+</ul>
+<p>Voir aussi le guide <a href="liste-entreprises-secteur-chiffre-affaires.html">Liste d'entreprises par secteur et département, filtrée par chiffre d'affaires</a>.</p>
+<p class="small">Source : Insee, base Sirene, via l'API Recherche d'entreprises (DINUM), Licence Ouverte 2.0. Le comptage se fait dans votre navigateur ; aucune donnée n'est enregistrée par ce site.</p>
+<script>
+(function(){
+  var naf=document.getElementById('naf'), box=document.getElementById('autre-box'), res=document.getElementById('res');
+  naf.addEventListener('change',function(){box.hidden=naf.value!=='autre';});
+  document.getElementById('go').addEventListener('click',function(){
+    var code=naf.value==='autre'?document.getElementById('naf-libre').value.trim().toUpperCase():naf.value;
+    if(!/^\d{2}\.\d{2}[A-Z]$/.test(code)){res.textContent='Code NAF invalide : il doit ressembler à 43.99C.';return;}
+    var dep=document.getElementById('dep').value, eff=document.getElementById('eff').value;
+    var q='activite_principale='+encodeURIComponent(code)+'&etat_administratif=A&per_page=1&page=1';
+    if(dep) q+='&departement='+encodeURIComponent(dep);
+    if(eff) q+='&tranche_effectif_salarie='+encodeURIComponent(eff);
+    res.textContent='Comptage en cours…';
+    fetch('https://recherche-entreprises.api.gouv.fr/search?'+q).then(function(r){
+      if(r.status===429) throw new Error('trop de requêtes, réessayez dans quelques secondes');
+      if(!r.ok) throw new Error('erreur '+r.status);
+      return r.json();
+    }).then(function(d){
+      var n=(d.total_results||0).toLocaleString('fr-FR');
+      var lieu=dep?'dans le département '+dep:'en France';
+      res.innerHTML='<b>'+n+'</b> entreprises actives '+lieu+' pour le code '+code+'.';
+    }).catch(function(e){res.textContent='Le comptage n\'a pas abouti ('+e.message+').';});
+  });
+})();
+</script>
+
+</main>
+<footer><div class="wrap">
+<p>Listes construites uniquement à partir de données publiques ouvertes, publiées sous <a href="https://www.etalab.gouv.fr/licence-ouverte-open-licence/">Licence Ouverte 2.0</a>. Aucune donnée personnelle : les entrepreneurs individuels et les entreprises qui ont refusé la réutilisation commerciale de leurs données Sirene sont exclus.</p>
+<p>Les outils sont hébergés sur Apify, une plateforme d'automatisation : <a href="https://apify.com/frscrape">voir tous les outils frscrape</a>.</p>
+</div></footer>
+</body>
+</html>

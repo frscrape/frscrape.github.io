@@ -80,6 +80,7 @@ def dataset_ld(name, desc, csvname, place, source):
 
 # (fichier, titre) des guides et articles
 GUIDES = [
+    ("compteur-entreprises-secteur-departement.html", "Outil gratuit : combien d'entreprises dans mon secteur et mon département ?"),
     ("alternative-pappers-gratuite.html", "Alternative gratuite à Pappers : les sources officielles des données d'entreprises"),
     ("liste-entreprises-secteur-chiffre-affaires.html", "Liste d'entreprises par secteur et département, filtrée par chiffre d'affaires"),
     ("trouver-siren-liste-entreprises-excel.html", "Trouver le SIREN d'une liste d'entreprises à partir de leur nom (Excel)"),
@@ -897,6 +898,93 @@ art7_ld = {"@context": "https://schema.org", "@type": "Article", "headline": art
 open(f"{OUT}/{ART7}", "w", encoding="utf-8").write(layout(ART7, art7_title, art7_desc, body, art7_ld))
 
 # ---------- Index ----------
+# ---------- Outil : compteur gratuit d'entreprises ----------
+ART8 = "compteur-entreprises-secteur-departement.html"
+NAF_POP = [
+    ("10.71C", "Boulangerie et boulangerie-pâtisserie"), ("56.10A", "Restauration traditionnelle"),
+    ("56.10C", "Restauration rapide"), ("55.10Z", "Hôtels"), ("47.73Z", "Pharmacies"),
+    ("86.23Z", "Cabinets dentaires (sociétés)"), ("87.10A", "EHPAD et hébergement médicalisé pour personnes âgées"),
+    ("49.41A", "Transports routiers de fret interurbains"), ("49.41B", "Transports routiers de fret de proximité"),
+    ("52.29A", "Messagerie, fret express"), ("45.20A", "Garages : entretien et réparation automobile"),
+    ("71.20A", "Contrôle technique automobile"), ("41.20A", "Construction de maisons individuelles"),
+    ("43.21A", "Électricité (travaux d'installation)"), ("43.22A", "Plomberie, eau, gaz"),
+    ("43.32A", "Menuiserie bois et PVC"), ("68.31Z", "Agences immobilières"),
+    ("69.20Z", "Experts-comptables"), ("69.10Z", "Activités juridiques (avocats, notaires…)"),
+    ("62.01Z", "Programmation informatique"), ("62.02A", "Conseil en systèmes et logiciels informatiques"),
+    ("70.22Z", "Conseil pour les affaires et la gestion"), ("73.11Z", "Agences de publicité"),
+    ("47.11B", "Commerce d'alimentation générale"), ("96.02A", "Coiffure"),
+    ("93.13Z", "Salles de sport"), ("85.59A", "Formation continue d'adultes"),
+    ("25.62B", "Mécanique industrielle"), ("46.90Z", "Commerce de gros non spécialisé"),
+]
+DEPTS = [f"{i:02d}" for i in range(1, 96) if i != 20] + ["2A", "2B", "971", "972", "973", "974", "976"]
+opt_naf = "".join(f'<option value="{c}">{E(l)} ({c})</option>' for c, l in NAF_POP)
+opt_dep = '<option value="">Toute la France</option>' + "".join(
+    f'<option value="{d}"{" selected" if d == "69" else ""}>{d}</option>' for d in DEPTS)
+art8_title = "Combien d'entreprises dans mon secteur ? Compteur gratuit par activité et département"
+art8_desc = "Comptez gratuitement les entreprises actives d'une activité (code NAF) dans un département, par tranche d'effectif, à partir de la base officielle Sirene."
+body = f"""
+<h1>Combien d'entreprises dans mon secteur ?</h1>
+<p class="lead">Choisissez une activité et un département : ce compteur gratuit interroge en direct la base officielle Sirene (via l'API Recherche d'entreprises de l'État) et vous donne le nombre d'entreprises actives. Pratique pour dimensionner une campagne de prospection, une étude de marché ou un fichier avant de le commander.</p>
+<form id="cpt" class="cta" onsubmit="return false">
+<p><label>Activité<br><select id="naf">{opt_naf}<option value="autre">Autre code NAF…</option></select></label></p>
+<p id="autre-box" hidden><label>Code NAF (ex. 43.99C)<br><input id="naf-libre" placeholder="43.99C" maxlength="6"></label></p>
+<p><label>Département<br><select id="dep">{opt_dep}</select></label></p>
+<p><label>Taille<br><select id="eff">
+<option value="">Toutes tailles</option>
+<option value="01,02,03">1 à 9 salariés</option>
+<option value="11,12">10 à 49 salariés</option>
+<option value="21,22,31">50 à 249 salariés</option>
+<option value="32,41,42,51,52,53">250 salariés et plus</option>
+</select></label></p>
+<button class="btn" id="go" type="button">Compter</button>
+<p id="res" aria-live="polite"></p>
+</form>
+{commander_html()}
+<h2>Ce que compte l'outil</h2>
+<ul>
+<li>Les <b>entreprises actives</b> (unités légales) dont l'activité principale correspond au code NAF choisi.</li>
+<li>Avec un département : les entreprises qui ont <b>au moins un établissement</b> dans ce département.</li>
+<li>La taille correspond à la <b>tranche d'effectif salarié</b> déclarée dans Sirene. Beaucoup de petites entreprises n'ont pas de tranche renseignée : elles disparaissent dès que vous filtrez par taille.</li>
+<li>Le chiffre comprend les <b>entrepreneurs individuels</b> et les entreprises opposées à la prospection. Dans nos listes, ils sont retirés : comptez souvent 20 à 50 % de lignes en moins selon le secteur.</li>
+</ul>
+<h2>Et ensuite ?</h2>
+<p>Pour obtenir la liste elle-même (nom, SIRET, adresse, effectif, chiffre d'affaires quand il est publié), deux possibilités :</p>
+<ul>
+<li>la générer vous-même avec <a href="https://apify.com/frscrape/french-companies-search">French Companies Search</a> (le mode « Count only » est gratuit, la liste coûte 3 $ pour 1 000 entreprises) ;</li>
+<li>ou nous la commander toute faite avec les boutons ci-dessus.</li>
+</ul>
+<p>Voir aussi le guide <a href="liste-entreprises-secteur-chiffre-affaires.html">Liste d'entreprises par secteur et département, filtrée par chiffre d'affaires</a>.</p>
+<p class="small">Source : Insee, base Sirene, via l'API Recherche d'entreprises (DINUM), Licence Ouverte 2.0. Le comptage se fait dans votre navigateur ; aucune donnée n'est enregistrée par ce site.</p>
+<script>
+(function(){{
+  var naf=document.getElementById('naf'), box=document.getElementById('autre-box'), res=document.getElementById('res');
+  naf.addEventListener('change',function(){{box.hidden=naf.value!=='autre';}});
+  document.getElementById('go').addEventListener('click',function(){{
+    var code=naf.value==='autre'?document.getElementById('naf-libre').value.trim().toUpperCase():naf.value;
+    if(!/^\\d{{2}}\\.\\d{{2}}[A-Z]$/.test(code)){{res.textContent='Code NAF invalide : il doit ressembler à 43.99C.';return;}}
+    var dep=document.getElementById('dep').value, eff=document.getElementById('eff').value;
+    var q='activite_principale='+encodeURIComponent(code)+'&etat_administratif=A&per_page=1&page=1';
+    if(dep) q+='&departement='+encodeURIComponent(dep);
+    if(eff) q+='&tranche_effectif_salarie='+encodeURIComponent(eff);
+    res.textContent='Comptage en cours…';
+    fetch('https://recherche-entreprises.api.gouv.fr/search?'+q).then(function(r){{
+      if(r.status===429) throw new Error('trop de requêtes, réessayez dans quelques secondes');
+      if(!r.ok) throw new Error('erreur '+r.status);
+      return r.json();
+    }}).then(function(d){{
+      var n=(d.total_results||0).toLocaleString('fr-FR');
+      var lieu=dep?'dans le département '+dep:'en France';
+      res.innerHTML='<b>'+n+'</b> entreprises actives '+lieu+' pour le code '+code+'.';
+    }}).catch(function(e){{res.textContent='Le comptage n\\'a pas abouti ('+e.message+').';}});
+  }});
+}})();
+</script>
+"""
+art8_ld = {"@context": "https://schema.org", "@type": "WebApplication", "name": "Compteur d'entreprises par secteur et département",
+           "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "inLanguage": "fr",
+           "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "url": f"{BASE}/{ART8}"}
+open(f"{OUT}/{ART8}", "w", encoding="utf-8").write(layout(ART8, art8_title, art8_desc, body, art8_ld))
+
 others = [
     ("french-companies-search", "Entreprises par activité (code NAF), département et effectif"),
     ("french-companies-enrich", "Compléter une liste d'entreprises (nom, SIREN ou SIRET)"),

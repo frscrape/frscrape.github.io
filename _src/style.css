@@ -41,3 +41,6 @@ article{max-width:820px}
 article p,article li{font-size:17px}
 article th,article td{white-space:normal}
 article .facts{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
+#cpt select,#cpt input{font:inherit;padding:8px;border-radius:6px;border:1px solid #8888;max-width:100%;width:28rem}
+#res{font-size:1.15rem;margin-top:12px}
+.small{font-size:.85rem;opacity:.8}
